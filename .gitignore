@@ -1,0 +1,18 @@
+# Dependencies / build output
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+
+# Sensitive verification documents — NEVER commit
+*.pdf
+docs/verification/raw/
+docs/verification/*certificate*
+docs/verification/*udyam*
+docs/verification/*form-f*
+docs/verification/*form-g*
+
+# Local env / secrets
+.env
+.env.*

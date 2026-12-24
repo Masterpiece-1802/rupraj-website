@@ -1,0 +1,216 @@
+<!--page {
+  "title": "Careers — Rupraj",
+  "description": "Share your details for internships, part-time, or full-time collaboration with Rupraj. Open talent bench read personally.",
+  "nav": "careers",
+  "scripts": ["/assets/js/forms.js", "/assets/js/careers.js"],
+  "pageSchema": {
+    "@type": "WebPage",
+    "name": "Careers — Rupraj",
+    "description": "Share your details for internships, part-time, or full-time collaboration with Rupraj."
+  },
+  "breadcrumbs": [
+    { "name": "Home", "url": "/" },
+    { "name": "Careers", "url": "/careers/" }
+  ]
+} page-->
+
+<section class="page-intro paper-grid">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Careers</span>
+    </nav>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="careers.page.eyebrow">Careers · Talent bench</span></p>
+    <h1 data-i18n="careers.page.title">Good work starts with good people. Tell me what you do.</h1>
+    <p class="section-lead" data-i18n="careers.page.lead">
+      This is a talent bench. There may be no open role today, but every note is read carefully and kept on file for future projects.
+    </p>
+  </div>
+</section>
+
+<section class="section paper-grid">
+  <div class="container" style="display: flex; flex-direction: column; gap: var(--space-7);">
+    <div class="grid-3">
+      <article class="card role-card">
+        <span class="service-idx">01</span>
+        <h2 style="font-size: var(--text-xl);" data-i18n="role.intern">Internship</h2>
+        <p class="muted" style="font-size: var(--text-sm);">
+          For students and early-stage makers who want hands-on experience designing, structuring, or building real websites.
+        </p>
+      </article>
+      <article class="card role-card">
+        <span class="service-idx">02</span>
+        <h2 style="font-size: var(--text-xl);" data-i18n="role.part">Part-time</h2>
+        <p class="muted" style="font-size: var(--text-sm);">
+          Project-by-project or flexible weekly collaboration for designers, developers, writers, and operations helpers.
+        </p>
+      </article>
+      <article class="card role-card">
+        <span class="service-idx">03</span>
+        <h2 style="font-size: var(--text-xl);" data-i18n="role.full">Full-time</h2>
+        <p class="muted" style="font-size: var(--text-sm);">
+          For people interested in longer-term studio work as Rupraj’s client and product workload grows.
+        </p>
+      </article>
+    </div>
+
+    <div class="vermilion-rule" data-reveal aria-hidden="true"></div>
+
+    <div class="editorial-layout">
+      <div class="editorial-aside">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Application</span></p>
+        <p class="muted" style="font-size: var(--text-sm);">
+          Resumes are shared as links (Google Drive, portfolio site, GitHub, or similar). No file upload is needed.
+        </p>
+        <p class="muted" style="font-size: var(--text-xs);">
+          Privacy note: details are kept on file to contact you about future work. You can ask for deletion at any time by writing to <a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a>.
+        </p>
+      </div>
+
+      <div class="editorial-body">
+        <div class="card">
+          <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
+
+          <form
+            id="careers-form"
+            class="form-stack"
+            method="post"
+            action=""
+            target="_blank"
+            data-rupraj-form
+            data-form-kind="career"
+            novalidate
+          >
+            <input type="hidden" name="form_type" value="career">
+            <input type="hidden" name="source_page" value="/careers/">
+            <div class="hp-field" aria-hidden="true">
+              <label for="c-gotcha">Leave this blank</label>
+              <input id="c-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="c-name">Full name <span class="req-mark" aria-hidden="true">*</span></label>
+                <input id="c-name" type="text" name="name" required autocomplete="name">
+                <span class="field-error" data-error-for="name" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="c-email">Email <span class="req-mark" aria-hidden="true">*</span></label>
+                <input id="c-email" type="email" name="email" required autocomplete="email">
+                <span class="field-error" data-error-for="email" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="c-phone">Phone <span class="req-mark" aria-hidden="true">*</span></label>
+                <input id="c-phone" type="tel" name="phone" required autocomplete="tel">
+                <span class="field-error" data-error-for="phone" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="c-age">Age <span class="req-mark" aria-hidden="true">*</span></label>
+                <input id="c-age" type="number" name="age" min="14" max="80" required>
+                <span class="field-error" data-error-for="age" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="c-qual">Qualification <span class="req-mark" aria-hidden="true">*</span></label>
+                <select id="c-qual" name="qualification" required>
+                  <option value="">Select qualification</option>
+                  <option value="School (10th/12th)">School (10th/12th)</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="Bachelor’s">Bachelor’s</option>
+                  <option value="Master’s">Master’s</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="field-error" data-error-for="qualification" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="c-avail">Availability</label>
+                <select id="c-avail" name="availability">
+                  <option value="Immediately">Immediately</option>
+                  <option value="Within 2 weeks">Within 2 weeks</option>
+                  <option value="Within a month">Within a month</option>
+                  <option value="Just exploring">Just exploring</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="c-city">City <span class="req-mark" aria-hidden="true">*</span></label>
+                <input id="c-city" type="text" name="city" required autocomplete="address-level2">
+                <span class="field-error" data-error-for="city" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="c-state">State <span class="req-mark" aria-hidden="true">*</span></label>
+                <input id="c-state" type="text" name="state" required autocomplete="address-level1">
+                <span class="field-error" data-error-for="state" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="c-country">Country <span class="req-mark" aria-hidden="true">*</span></label>
+              <input id="c-country" type="text" name="country" value="India" required autocomplete="country-name">
+              <span class="field-error" data-error-for="country" aria-live="polite"></span>
+            </div>
+
+            <fieldset class="fieldset-clean field">
+              <legend>Engagement type <span class="req-mark" aria-hidden="true">*</span></legend>
+              <div class="choice-grid">
+                <label class="choice-chip"><input type="radio" name="engagement" value="Internship" checked>Internship</label>
+                <label class="choice-chip"><input type="radio" name="engagement" value="Part-time">Part-time</label>
+                <label class="choice-chip"><input type="radio" name="engagement" value="Full-time">Full-time</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset-clean field">
+              <legend>Skills</legend>
+              <div class="choice-grid">
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Web design">Web design</label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Front-end development">Front-end development</label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Back-end development">Back-end development</label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Graphic design">Graphic design</label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Content writing">Content writing</label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Video editing">Video editing</label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Social media">Social media</label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Sales & client handling">Sales &amp; client handling</label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Operations">Operations</label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Other">Other</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="c-portfolio">Portfolio or resume link</label>
+              <input id="c-portfolio" type="url" name="portfolio" placeholder="https://">
+              <span class="field-hint">Optional. Make sure link sharing permissions allow viewing.</span>
+              <span class="field-error" data-error-for="portfolio" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-message">Tell me about what you do <span class="req-mark" aria-hidden="true">*</span></label>
+              <textarea id="c-message" name="message" required></textarea>
+              <span class="field-error" data-error-for="message" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <div class="consent-row">
+                <input id="c-consent" type="checkbox" name="consent" value="Yes" required>
+                <label for="c-consent">
+                  I understand my details will be kept on file so Rupraj can reach out about future work. Read the <a href="/privacy/">Privacy notice</a>.
+                </label>
+              </div>
+              <span class="field-error" data-error-for="consent" aria-live="polite"></span>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" data-submit-btn data-label-idle="Send profile" data-label-busy="Sending…">Send profile</button>
+              <span class="field-hint" data-endpoint-hint></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
