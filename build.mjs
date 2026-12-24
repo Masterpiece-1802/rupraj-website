@@ -108,7 +108,7 @@ function renderTestimonialsSection(items) {
   const ready = items.filter((t) => t && t.verified === true && String(t.quote || '').trim().length > 0);
   if (!ready.length) return '';
 
-  const renderCard = (t) => `<article class="testi-card" data-spotlight>
+  const renderCard = (t) => `<article class="testi-card">
   <span class="testi-quote-mark" aria-hidden="true">“</span>
   <p class="testi-text">${escapeHtml(t.quote)}</p>
   <div class="testi-author">
@@ -120,9 +120,12 @@ function renderTestimonialsSection(items) {
   </div>
 </article>`;
 
-  const rowCards = ready.map(renderCard).join('\n');
-  return `<section class="section testi-section" aria-label="Client words">
-  <div class="vermilion-rule" data-reveal aria-hidden="true"></div>
+  const mid = Math.ceil(ready.length / 2);
+  const rowA = ready.slice(0, mid).map(renderCard).join('\n');
+  const rowB = ready.slice(mid).map(renderCard).join('\n');
+
+  return `<section class="section testi-section" aria-label="Testimonials">
+  <div class="royal-rule" data-reveal aria-hidden="true"></div>
   <div class="container editorial-layout" style="padding-top: var(--space-7); margin-bottom: var(--space-6);">
     <div class="editorial-aside">
       <span class="section-num">04</span>
@@ -130,12 +133,19 @@ function renderTestimonialsSection(items) {
     </div>
     <div class="editorial-body">
       <h2 data-i18n="home.testi.title">People who worked with Rupraj</h2>
+      <p class="section-lead" style="margin-top: var(--space-3);" data-i18n="home.testi.lead">Notes from people who reviewed, collaborated on, and shared work built by the studio.</p>
     </div>
   </div>
   <div class="testi-marquee">
-    <div class="testi-track">
-      ${rowCards}
-      ${rowCards}
+    <div class="testi-track track-fwd">
+      ${rowA}
+      ${rowA}
+    </div>
+  </div>
+  <div class="testi-marquee" style="margin-top: var(--space-4);">
+    <div class="testi-track track-rev">
+      ${rowB}
+      ${rowB}
     </div>
   </div>
 </section>`;
@@ -199,7 +209,7 @@ function renderBrowserPreview(project, extraClass = '') {
         </div>
       </div>`;
 
-  return `<article class="browser-frame ${extraClass}" data-tilt-card data-spotlight>
+  return `<article class="browser-frame ${extraClass}" data-tilt-card>
   <div class="browser-chrome">
     <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
     <span class="browser-url">${escapeHtml(project.domain)}</span>
@@ -227,7 +237,7 @@ function renderHomeWorkCards(projects) {
       const isDev = p.status === 'dev';
       const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
       const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
-      return `<article class="card work-home-card work-tilt" data-spotlight data-rise-reveal>
+      return `<article class="card work-home-card work-tilt" data-rise-reveal>
   <span class="corner-mark tl" aria-hidden="true"></span>
   <span class="corner-mark br" aria-hidden="true"></span>
   ${renderBrowserPreview(p, 'work-home-preview')}
@@ -304,7 +314,7 @@ function renderWorkCaseStudies(projects) {
             </div>`
           : '';
 
-      return `<article id="${escapeHtml(p.slug)}" class="work-card is-featured${flipped}" data-project-status="${escapeHtml(p.status)}" data-spotlight data-rise-reveal>
+      return `<article id="${escapeHtml(p.slug)}" class="work-card is-featured${flipped}" data-project-status="${escapeHtml(p.status)}" data-rise-reveal>
   <span class="corner-mark tl" aria-hidden="true"></span>
   <span class="corner-mark br" aria-hidden="true"></span>
   <div class="work-media">
@@ -418,6 +428,7 @@ function buildOrgGraph(projects) {
     },
     hasMap:
       'https://www.google.com/maps/search/?api=1&query=Sitaram+Chambers+Opp.+Shweta+Gas+Agency+Panchavati+Nashik+422003+Maharashtra+India',
+    sameAs: ['https://www.instagram.com/rupraj_tech/'],
     areaServed: 'Worldwide',
     knowsAbout: [
       'Custom website design',
@@ -599,6 +610,7 @@ function main() {
       workFilters,
       workCaseStudies,
       testimonialsSection,
+      activeHome: activeKey === 'home' ? 'aria-current="page"' : '',
       activeWork: activeKey === 'work' ? 'aria-current="page"' : '',
       activeServices: activeKey === 'services' ? 'aria-current="page"' : '',
       activeAbout: activeKey === 'about' ? 'aria-current="page"' : '',

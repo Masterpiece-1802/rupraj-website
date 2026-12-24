@@ -15,6 +15,16 @@
   overflow: hidden;
 }
 
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.72;
+}
+
 .aurora-blob {
   position: absolute;
   border-radius: 50%;
@@ -1199,40 +1209,96 @@ html[data-theme="dark"] .manifesto-band {
   transition: width 460ms var(--ease-editorial);
 }
 
-/* Rich Testimonials Marquee (renders during the build when verified quotes exist in testimonials.json) */
+/* Testimonials Dual-Row Marquee */
 .testi-section {
   overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 30%, var(--aurora-b), transparent 44%),
+    radial-gradient(circle at 92% 70%, var(--aurora-a), transparent 46%),
+    var(--paper-deep);
 }
 
 .testi-marquee {
   width: 100%;
   overflow: hidden;
-  padding-block: 0.75rem 1.5rem;
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  padding-block: 0.4rem 0.6rem;
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
 }
 
 .testi-track {
   display: flex;
   width: max-content;
-  gap: 1.5rem;
+  gap: 1.35rem;
   padding-inline: 0.75rem;
 }
 
 .testi-card {
-  width: min(82vw, 370px);
+  width: min(84vw, 376px);
   flex-shrink: 0;
   padding: 1.65rem;
   border-radius: var(--radius-card);
   background: var(--paper-elevated);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--gold-hairline);
   box-shadow: var(--card-shadow), var(--glass-specular);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.15rem;
+  transition: transform var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.testi-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vermilion);
+}
+
+/* Currency selector & custom budget field */
+.currency-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.currency-pill {
+  min-height: 36px;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.currency-pill[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0a0a0d;
+}
+
+.budget-select-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 0.55rem;
+}
+
+.custom-budget-wrap[hidden] {
+  display: none;
+}
+
+.custom-budget-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--gold-hairline);
+  background: var(--gold-soft);
 }
 
 .testi-quote-mark {

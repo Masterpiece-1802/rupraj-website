@@ -44,7 +44,7 @@
             Maharashtra, India
           </address>
         </div>
-        <div>
+        <div class="btn-row">
           <a
             class="btn btn-secondary"
             href="https://www.google.com/maps/search/?api=1&query=Sitaram+Chambers+Opp.+Shweta+Gas+Agency+Panchavati+Nashik+422003+Maharashtra+India"
@@ -52,6 +52,13 @@
             rel="noopener noreferrer"
             data-i18n="contact.maps"
           >Open in Google Maps ↗</a>
+        </div>
+        <div style="border-top: 1px solid var(--rule-light); padding-top: var(--space-4);">
+          <p class="work-detail-label" style="margin-bottom: 0.6rem;">Social</p>
+          <div class="footer-socials">
+            <a class="social-pill is-light" href="https://www.instagram.com/rupraj_tech/" target="_blank" rel="noopener noreferrer" data-ig-link>Instagram · @rupraj_tech</a>
+            <a class="social-pill is-light" href="https://www.facebook.com/search/top?q=Rupraj%20Tech" target="_blank" rel="noopener noreferrer" data-fb-link>Facebook · Rupraj Tech</a>
+          </div>
         </div>
       </div>
 
@@ -90,13 +97,23 @@
         </div>
 
         <div>
-          <p class="brief-group-title">Budget range</p>
-          <div class="brief-chips" data-brief-group="budget" data-mode="single">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem;">
+            <p class="brief-group-title" style="margin: 0;">Budget range</p>
+            <div class="currency-pills" role="group" aria-label="Choose currency" data-currency-group>
+              <button type="button" class="currency-pill" data-currency="INR" aria-pressed="true">₹ INR</button>
+              <button type="button" class="currency-pill" data-currency="USD" aria-pressed="false">$ USD</button>
+              <button type="button" class="currency-pill" data-currency="EUR" aria-pressed="false">€ EUR</button>
+              <button type="button" class="currency-pill" data-currency="GBP" aria-pressed="false">£ GBP</button>
+              <button type="button" class="currency-pill" data-currency="AED" aria-pressed="false">AED</button>
+            </div>
+          </div>
+          <div class="brief-chips" data-brief-group="budget" data-mode="single" data-budget-chips>
             <button type="button" class="brief-chip" aria-pressed="false" data-value="Under ₹10,000">Under ₹10,000</button>
             <button type="button" class="brief-chip" aria-pressed="false" data-value="₹10,000–₹25,000">₹10,000–₹25,000</button>
             <button type="button" class="brief-chip" aria-pressed="false" data-value="₹25,000–₹50,000">₹25,000–₹50,000</button>
             <button type="button" class="brief-chip" aria-pressed="false" data-value="₹50,000–₹1,00,000">₹50,000–₹1,00,000</button>
             <button type="button" class="brief-chip" aria-pressed="false" data-value="Above ₹1,00,000">Above ₹1,00,000</button>
+            <button type="button" class="brief-chip" aria-pressed="false" data-value="Custom">Custom amount</button>
             <button type="button" class="brief-chip" aria-pressed="false" data-value="Not sure yet">Not sure yet</button>
           </div>
         </div>
@@ -191,14 +208,28 @@
             </div>
             <div class="field">
               <label for="p-budget">Budget range</label>
-              <select id="p-budget" name="budget_range">
-                <option value="Not sure yet">Not sure yet</option>
-                <option value="Under ₹10,000">Under ₹10,000</option>
-                <option value="₹10,000–₹25,000">₹10,000–₹25,000</option>
-                <option value="₹25,000–₹50,000">₹25,000–₹50,000</option>
-                <option value="₹50,000–₹1,00,000">₹50,000–₹1,00,000</option>
-                <option value="Above ₹1,00,000">Above ₹1,00,000</option>
-              </select>
+              <div class="budget-select-row">
+                <select id="p-currency" aria-label="Currency" class="currency-select" data-currency-select>
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="AED">AED</option>
+                </select>
+                <select id="p-budget" name="budget_range" data-budget-select>
+                  <option value="Not sure yet">Not sure yet</option>
+                  <option value="Under ₹10,000">Under ₹10,000</option>
+                  <option value="₹10,000–₹25,000">₹10,000–₹25,000</option>
+                  <option value="₹25,000–₹50,000">₹25,000–₹50,000</option>
+                  <option value="₹50,000–₹1,00,000">₹50,000–₹1,00,000</option>
+                  <option value="Above ₹1,00,000">Above ₹1,00,000</option>
+                  <option value="Custom">Custom amount (enter below)</option>
+                </select>
+              </div>
+              <div class="custom-budget-wrap" data-custom-budget-wrap hidden>
+                <label for="p-budget-custom" class="field-hint">Enter your custom budget (<span data-currency-symbol>₹</span>)</label>
+                <input id="p-budget-custom" type="text" inputmode="decimal" placeholder="e.g. 2,50,000" data-custom-budget-input>
+              </div>
             </div>
           </div>
 

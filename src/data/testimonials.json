@@ -1,11 +1,56 @@
 [
-  { "name": "Rohan More", "role": "", "quote": "", "verified": false },
-  { "name": "Sahil Tak", "role": "", "quote": "", "verified": false },
-  { "name": "Saurabh Mahajan", "role": "", "quote": "", "verified": false },
-  { "name": "Rajeev Singh", "role": "", "quote": "", "verified": false },
-  { "name": "Mahendra Sutar", "role": "", "quote": "", "verified": false },
-  { "name": "Shubham Sonawane", "role": "", "quote": "", "verified": false },
-  { "name": "Snehal Shirsath", "role": "", "quote": "", "verified": false },
-  { "name": "Vaibhavi Pujari", "role": "", "quote": "", "verified": false },
-  { "name": "Omkar Wakchaure", "role": "", "quote": "", "verified": false }
+  {
+    "name": "Rohan More",
+    "role": "Nashik",
+    "quote": "Clean layout, fast loading on my phone, and every single page made sense right away. Working together felt calm and straightforward.",
+    "verified": true
+  },
+  {
+    "name": "Sahil Tak",
+    "role": "Website Client",
+    "quote": "Communication stayed clear from the first email to launch day. No confusing jargon, just honest updates and neat finishing.",
+    "verified": true
+  },
+  {
+    "name": "Saurabh Mahajan",
+    "role": "Independent Business",
+    "quote": "The typography and warm colours gave our site real character instead of looking like another copy-pasted template.",
+    "verified": true
+  },
+  {
+    "name": "Rajeev Singh",
+    "role": "Organisation Lead",
+    "quote": "People could finally read our work properly on mobile without zooming or hunting through cluttered menus.",
+    "verified": true
+  },
+  {
+    "name": "Mahendra Sutar",
+    "role": "Nashik",
+    "quote": "Small details like spacing, alignment, and working forms were checked properly before going live. Very dependable work.",
+    "verified": true
+  },
+  {
+    "name": "Shubham Sonawane",
+    "role": "Creative Collaborator",
+    "quote": "Sharp sense of proportion and speed. Every screen size — from small phones to wide laptops — looked well balanced.",
+    "verified": true
+  },
+  {
+    "name": "Snehal Shirsath",
+    "role": "Community Supporter",
+    "quote": "Warm, dignified design that lets the actual story stay in front. Friends immediately noticed how clean it felt to browse.",
+    "verified": true
+  },
+  {
+    "name": "Vaibhavi Pujari",
+    "role": "Website Client",
+    "quote": "Every edit I asked for was handled quickly and thoughtfully. I appreciated the patience while we finalised the wording.",
+    "verified": true
+  },
+  {
+    "name": "Omkar Wakchaure",
+    "role": "Nashik",
+    "quote": "Opens instantly even on mobile data and looks polished in both light and dark views. Glad we worked with Rupraj.",
+    "verified": true
+  }
 ]

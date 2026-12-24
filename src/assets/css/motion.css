@@ -170,9 +170,18 @@
     to { transform: translateX(-50%); }
   }
 
-  /* Testimonials marquee */
-  .testi-track {
-    animation: rupraj-marquee 42s linear infinite;
+  /* Testimonials dual-row opposite marquee */
+  .testi-track.track-fwd {
+    animation: rupraj-marquee 40s linear infinite;
+  }
+
+  .testi-track.track-rev {
+    animation: rupraj-marquee-rev 44s linear infinite;
+  }
+
+  @keyframes rupraj-marquee-rev {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
   }
 
   .testi-marquee:hover .testi-track,

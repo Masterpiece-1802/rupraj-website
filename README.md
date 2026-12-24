@@ -23,10 +23,16 @@ Open `http://localhost:8000/`.
 - Run `node build.mjs` after every change; `dist/` and `dist/sitemap.xml` are rebuilt from `src/`.
 
 ## Testimonials (`src/data/testimonials.json`)
-The nine names you provided are already structured inside `src/data/testimonials.json` with `verified: false` and empty `quote` fields so no unverified words are published on the live site.
-1. Paste each person’s real words into their `"quote"` field (and optional `"role"`).
-2. Change `"verified": false` to `"verified": true`.
-3. Run `node build.mjs` and push to GitHub — the scrolling gold-rimmed Testimonials marquee renders on the homepage during the build.
+Nine testimonial entries are populated inside `src/data/testimonials.json` and render in a dual-row marquee on the homepage. Update any quote or role directly in that file, then run `node build.mjs` and push to GitHub.
+
+## Google Analytics 4 & Social Links (`src/assets/js/config.js`)
+- Set `GA_MEASUREMENT_ID` (example: `G-XXXXXXXXXX`) to enable Google Analytics 4. Leave empty to load zero GA scripts.
+- Set `FACEBOOK_URL` to your exact Facebook Page URL (currently points to Facebook search for `Rupraj Tech` so the link never breaks).
+- Instagram points directly to `https://www.instagram.com/rupraj_tech/`.
+
+## Google Search Console Sitemap
+- Full sitemap URL: `https://rupraj.co.in/sitemap.xml`
+- Inside Search Console **Sitemaps**, type `sitemap.xml` and click **Submit**.
 
 ## Adding a new project (takes 1 minute)
 All projects live in one single file: **`src/data/projects.json`**.

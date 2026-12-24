@@ -1,46 +1,44 @@
 :root {
-  /* Light theme: sunlit champagne ivory & brushed gold editorial luxury */
-  --paper: #f6f1e8;
-  --paper-elevated: rgba(255, 253, 248, 0.80);
-  --paper-solid: #fcf9f3;
-  --paper-deep: #ece3d4;
-  --header-bg: rgba(250, 246, 238, 0.92);
-  --ink: #101010;
-  --ink-soft: #282623;
-  --muted: #5d574e; /* ~6.1:1 on #f6f1e8 */
-  --gold: #b88b32;
-  --gold-bright: #e0b866;
-  --gold-soft: rgba(184, 139, 50, 0.16);
-  --gold-hairline: rgba(196, 150, 62, 0.45);
-  --vermilion: #e63b1f;
-  --vermilion-text: #b42812; /* ~5.6:1 on #f6f1e8 */
-  --btn-primary-bg: #b42812;
+  /* Light theme: royal alabaster, antique brushed gold & deep vermilion-garnet */
+  --paper: #f7f2e8;
+  --paper-elevated: rgba(255, 253, 249, 0.88);
+  --paper-solid: #fffdf9;
+  --paper-deep: #ece3d2;
+  --header-bg: rgba(247, 242, 232, 0.92);
+  --ink: #0f0e0d;
+  --ink-soft: #262320;
+  --muted: #5a544b; /* ~6.6:1 on #f7f2e8 */
+  --gold: #a97c28;
+  --gold-bright: #dfb863;
+  --gold-soft: rgba(169, 124, 40, 0.14);
+  --gold-hairline: rgba(180, 134, 46, 0.44);
+  --vermilion: #d9381e;
+  --vermilion-text: #a1200f; /* ~6.4:1 on #f7f2e8 */
+  --btn-primary-bg: #a1200f;
   --btn-primary-fg: #fffcf7;
-  --btn-primary-hover-bg: #101010;
-  --btn-primary-hover-fg: #f6f1e8;
-  --btn-dark-bg: #101010;
-  --btn-dark-fg: #f6f1e8;
+  --btn-primary-hover-bg: #0f0e0d;
+  --btn-primary-hover-fg: #f7f2e8;
+  --btn-dark-bg: #0f0e0d;
+  --btn-dark-fg: #f7f2e8;
   --lime: #c8ff3d;
-  --dark: #0b0b0c;
-  --dark-elevated: #141416;
-  --dark-muted: #bdb6a9;
+  --dark: #0a0a0d;
+  --dark-elevated: #121216;
+  --dark-muted: #bfb8aa;
   --dark-fg: #f5f0e7;
 
-  /* Aurora & liquid spotlight lighting (light) */
-  --aurora-a: rgba(230, 59, 31, 0.18);
-  --aurora-b: rgba(224, 184, 102, 0.28);
-  --aurora-c: rgba(255, 255, 255, 0.65);
-  --hero-glow: rgba(230, 59, 31, 0.14);
-  --spotlight-color: rgba(224, 184, 102, 0.20);
-  --spotlight-edge: rgba(230, 59, 31, 0.12);
-  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(184, 139, 50, 0.10);
-  --card-shadow: 0 16px 42px rgba(28, 22, 14, 0.07), 0 2px 8px rgba(28, 22, 14, 0.04);
-  --card-shadow-hover: 0 28px 68px rgba(28, 22, 14, 0.14), 0 4px 16px rgba(184, 139, 50, 0.14);
+  /* Atmospheric depth */
+  --aurora-a: rgba(217, 56, 30, 0.16);
+  --aurora-b: rgba(223, 184, 99, 0.30);
+  --aurora-c: rgba(255, 255, 255, 0.72);
+  --hero-glow: rgba(223, 184, 99, 0.22);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(169, 124, 40, 0.12);
+  --card-shadow: 0 18px 46px rgba(24, 18, 10, 0.08), 0 2px 10px rgba(24, 18, 10, 0.04);
+  --card-shadow-hover: 0 30px 72px rgba(24, 18, 10, 0.16), 0 0 0 1px rgba(180, 134, 46, 0.38);
 
   /* Architectural rules */
-  --rule-light: rgba(16, 16, 16, 0.10);
-  --rule-subtle: rgba(16, 16, 16, 0.05);
-  --rule-strong: rgba(16, 16, 16, 0.22);
+  --rule-light: rgba(16, 14, 12, 0.10);
+  --rule-subtle: rgba(16, 14, 12, 0.048);
+  --rule-strong: rgba(16, 14, 12, 0.22);
   --rule-dark: rgba(245, 240, 231, 0.13);
   --rule-dark-strong: rgba(245, 240, 231, 0.26);
 
@@ -49,23 +47,23 @@
   --ok-border: #3d6218;
   --ok-text: #1f3509;
   --err-bg: #fae9e6;
-  --err-border: #b42812;
+  --err-border: #a1200f;
   --err-text: #7a1b0b;
 
-  /* Typography */
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-body: 'Manrope', 'Kohinoor Devanagari', 'Nirmala UI', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-deva: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Manrope', sans-serif;
+  /* Typography: Royal Serif + Crisp Geometric Sans */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', 'Kohinoor Devanagari', 'Nirmala UI', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-deva: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Plus Jakarta Sans', sans-serif;
 
   /* Type scale */
   --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
   --text-sm: clamp(0.875rem, 0.84rem + 0.14vw, 0.9375rem);
-  --text-base: clamp(0.96875rem, 0.94rem + 0.16vw, 1.0625rem);
-  --text-lg: clamp(1.125rem, 1.04rem + 0.35vw, 1.375rem);
-  --text-xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem);
-  --text-2xl: clamp(1.9rem, 1.45rem + 1.8vw, 3.2rem);
-  --text-3xl: clamp(2.5rem, 1.68rem + 3.3vw, 4.75rem);
-  --text-hero: clamp(2.95rem, 1.85rem + 5.2vw, 6.55rem);
+  --text-base: clamp(0.96875rem, 0.94rem + 0.15vw, 1.05rem);
+  --text-lg: clamp(1.12rem, 1.03rem + 0.32vw, 1.32rem);
+  --text-xl: clamp(1.42rem, 1.24rem + 0.7vw, 1.95rem);
+  --text-2xl: clamp(2rem, 1.5rem + 1.8vw, 3.25rem);
+  --text-3xl: clamp(2.55rem, 1.72rem + 3.2vw, 4.75rem);
+  --text-hero: clamp(3.05rem, 1.85rem + 5.1vw, 6.45rem);
 
   /* Radii */
   --radius-card: 6px;
@@ -83,7 +81,7 @@
   --space-9: 6.5rem;
 
   /* Layout */
-  --container-max: 1340px;
+  --container-max: 1360px;
   --gutter: clamp(1rem, 3.5vw, 2.75rem);
   --header-h: 76px;
   --tap-min: 44px;
@@ -102,60 +100,57 @@
   --dur-slow: 840ms;
 }
 
-/* Dark theme: deep obsidian cosmos & luminous antique gold */
+/* Dark theme: royal obsidian & liquid antique gold */
 html[data-theme="dark"] {
-  --paper: #0c0c0e;
-  --paper-elevated: rgba(24, 24, 28, 0.78);
-  --paper-solid: #151518;
-  --paper-deep: #131317;
-  --header-bg: rgba(12, 12, 14, 0.90);
-  --ink: #f4efe6;
-  --ink-soft: #ddd6c9;
-  --muted: #b8b1a3; /* ~8.8:1 on #0c0c0e */
-  --gold: #dfb863;
-  --gold-bright: #f0d082;
-  --gold-soft: rgba(223, 184, 99, 0.14);
-  --gold-hairline: rgba(223, 184, 99, 0.48);
-  --vermilion: #ff5b3e;
-  --vermilion-text: #ff7e66; /* ~7.6:1 on #0c0c0e */
-  --btn-primary-bg: #c83219;
+  --paper: #0a0a0d;
+  --paper-elevated: rgba(20, 20, 25, 0.84);
+  --paper-solid: #141419;
+  --paper-deep: #111116;
+  --header-bg: rgba(10, 10, 13, 0.90);
+  --ink: #f5f0e7;
+  --ink-soft: #dfd8ca;
+  --muted: #bcb5a6; /* ~9.4:1 on #0a0a0d */
+  --gold: #e0b965;
+  --gold-bright: #f2d58b;
+  --gold-soft: rgba(224, 185, 101, 0.14);
+  --gold-hairline: rgba(224, 185, 101, 0.46);
+  --vermilion: #ff5e42;
+  --vermilion-text: #ff856d; /* ~8.0:1 on #0a0a0d */
+  --btn-primary-bg: #bf2d15;
   --btn-primary-fg: #fffcf7;
-  --btn-primary-hover-bg: #f4efe6;
-  --btn-primary-hover-fg: #0c0c0e;
-  --btn-dark-bg: #f4efe6;
-  --btn-dark-fg: #0c0c0e;
-  --dark: #070708;
-  --dark-elevated: #111114;
-  --dark-muted: #b8b1a3;
-  --dark-fg: #f4efe6;
+  --btn-primary-hover-bg: #f5f0e7;
+  --btn-primary-hover-fg: #0a0a0d;
+  --btn-dark-bg: #f5f0e7;
+  --btn-dark-fg: #0a0a0d;
+  --dark: #060608;
+  --dark-elevated: #0f0f13;
+  --dark-muted: #bcb5a6;
+  --dark-fg: #f5f0e7;
 
-  /* Aurora & spotlight (dark) */
-  --aurora-a: rgba(255, 91, 62, 0.18);
-  --aurora-b: rgba(223, 184, 99, 0.16);
-  --aurora-c: rgba(200, 255, 61, 0.06);
-  --hero-glow: rgba(255, 91, 62, 0.16);
-  --spotlight-color: rgba(223, 184, 99, 0.16);
-  --spotlight-edge: rgba(255, 91, 62, 0.14);
-  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 -1px 0 rgba(223, 184, 99, 0.12);
-  --card-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
-  --card-shadow-hover: 0 32px 72px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(223, 184, 99, 0.25);
+  --aurora-a: rgba(255, 94, 66, 0.18);
+  --aurora-b: rgba(224, 185, 101, 0.18);
+  --aurora-c: rgba(200, 255, 61, 0.05);
+  --hero-glow: rgba(224, 185, 101, 0.18);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(224, 185, 101, 0.12);
+  --card-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+  --card-shadow-hover: 0 34px 76px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(224, 185, 101, 0.36);
 
-  --rule-light: rgba(244, 239, 230, 0.11);
-  --rule-subtle: rgba(244, 239, 230, 0.05);
-  --rule-strong: rgba(244, 239, 230, 0.24);
+  --rule-light: rgba(245, 240, 231, 0.11);
+  --rule-subtle: rgba(245, 240, 231, 0.048);
+  --rule-strong: rgba(245, 240, 231, 0.24);
 
   --ok-bg: #17230d;
   --ok-border: #86c734;
   --ok-text: #d7f2ad;
   --err-bg: #2c130f;
-  --err-border: #ff7e66;
+  --err-border: #ff856d;
   --err-text: #ffd0c6;
 }
 
 html[lang="mr-IN"],
 html[lang="hi-IN"] {
   --font-body: var(--font-deva);
-  --font-display: 'Instrument Serif', var(--font-deva), Georgia, serif;
+  --font-display: 'Cormorant Garamond', var(--font-deva), Georgia, serif;
 }
 
 html[lang="mr-IN"] h1,

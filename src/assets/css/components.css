@@ -353,7 +353,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   }
 }
 
-/* Frosted luxury glass card with liquid cursor spotlight */
+/* Frosted royal glass card (no cursor spotlight) */
 .card {
   position: relative;
   overflow: hidden;
@@ -372,36 +372,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 .card:hover {
   border-color: var(--gold-hairline);
-}
-
-[data-spotlight] {
-  position: relative;
-  overflow: hidden;
-}
-
-[data-spotlight]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 280ms var(--ease-editorial);
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    var(--spotlight-color),
-    var(--spotlight-edge) 42%,
-    transparent 74%
-  );
-  z-index: 0;
-}
-
-[data-spotlight]:hover::before {
-  opacity: 1;
-}
-
-[data-spotlight] > * {
-  position: relative;
-  z-index: 1;
+  box-shadow: var(--card-shadow-hover);
 }
 
 .section-dark .card {
@@ -411,10 +382,10 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 .corner-mark {
   position: absolute;
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.78;
   z-index: 2;
 }
 
@@ -430,6 +401,30 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   right: 0;
   border-bottom: 2px solid var(--vermilion);
   border-right: 2px solid var(--vermilion);
+}
+
+/* Royal centered diamond rule divider */
+.royal-rule {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-hairline) 22%, var(--vermilion) 50%, var(--gold-hairline) 78%, transparent 100%);
+}
+
+.royal-rule::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--paper);
+  border: 1.5px solid var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.section-dark .royal-rule::after {
+  background: var(--dark);
 }
 
 /* Status Pills */

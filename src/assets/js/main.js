@@ -3,15 +3,37 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* 1. Optional cookieless Cloudflare Web Analytics (only when token is configured) */
+  /* 1. Optional Analytics (Cloudflare Web Analytics + Google Analytics 4) */
   function loadAnalytics() {
-    const token = window.RUPRAJ_CONFIG && window.RUPRAJ_CONFIG.CF_ANALYTICS_TOKEN;
-    if (!token || token.includes('YOUR_')) return;
-    const script = document.createElement('script');
-    script.defer = true;
-    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-    script.setAttribute('data-cf-beacon', JSON.stringify({ token }));
-    document.body.appendChild(script);
+    const cfg = window.RUPRAJ_CONFIG || {};
+
+    const cfToken = cfg.CF_ANALYTICS_TOKEN;
+    if (cfToken && !cfToken.includes('YOUR_')) {
+      const cf = document.createElement('script');
+      cf.defer = true;
+      cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      cf.setAttribute('data-cf-beacon', JSON.stringify({ token: cfToken }));
+      document.body.appendChild(cf);
+    }
+
+    const gaId = String(cfg.GA_MEASUREMENT_ID || '').trim();
+    if (/^G-[A-Z0-9]+$/i.test(gaId)) {
+      const ga = document.createElement('script');
+      ga.async = true;
+      ga.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', gaId);
+    }
+
+    if (cfg.INSTAGRAM_URL) {
+      document.querySelectorAll('[data-ig-link]').forEach((a) => a.setAttribute('href', cfg.INSTAGRAM_URL));
+    }
+    if (cfg.FACEBOOK_URL) {
+      document.querySelectorAll('[data-fb-link]').forEach((a) => a.setAttribute('href', cfg.FACEBOOK_URL));
+    }
   }
 
   /* 2. Light / Dark theme toggle (localStorage, zero cookies) */
@@ -279,17 +301,98 @@
     });
   }
 
-  /* 8. Liquid cursor spotlight & gentle 3D tilt (fine pointer desktop only) */
-  function initSpotlightAndTilt() {
-    if (prefersReducedMotion || !finePointer) return;
+  /* 8. Subtle royal golden constellation canvas in Hero (pauses offscreen & on reduced motion) */
+  function initHeroCanvas() {
+    const canvas = document.querySelector('[data-hero-canvas]');
+    if (!canvas || prefersReducedMotion) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    document.querySelectorAll('[data-spotlight]').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
-        el.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
-      });
-    });
+    let w = 0;
+    let h = 0;
+    let rafId = null;
+    let visible = true;
+    const particles = [];
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      particles.length = 0;
+      const count = w < 640 ? 18 : 34;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.24,
+          vy: (Math.random() - 0.5) * 0.20,
+          r: 1.2 + Math.random() * 1.9,
+          gold: Math.random() > 0.28,
+        });
+      }
+    }
+
+    function draw() {
+      if (!visible) {
+        rafId = null;
+        return;
+      }
+      ctx.clearRect(0, 0, w, h);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const lineRgb = isDark ? '224,185,101' : '169,124,40';
+      const dotGold = isDark ? 'rgba(242,213,139,0.58)' : 'rgba(169,124,40,0.46)';
+      const dotRed = isDark ? 'rgba(255,94,66,0.52)' : 'rgba(180,40,18,0.34)';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 135) {
+            const alpha = (1 - d / 135) * (isDark ? 0.16 : 0.14);
+            ctx.strokeStyle = `rgba(${lineRgb},${alpha.toFixed(3)})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = p.gold ? dotGold : dotRed;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      rafId = window.requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && rafId === null) draw();
+      }).observe(canvas);
+    }
+    draw();
+  }
+
+  /* 9. Subtle 3D perspective tilt on Hero browser frames (no cursor spotlight) */
+  function initHeroTilt() {
+    if (prefersReducedMotion || !finePointer) return;
 
     document.querySelectorAll('[data-tilt-card]').forEach((card) => {
       const baseAngle = card.classList.contains('hero-win-primary')
@@ -313,7 +416,7 @@
     });
   }
 
-  /* 9. Live Nashik IST clock in footer */
+  /* 10. Live Nashik IST clock in footer */
   function initClock() {
     const el = document.querySelector('[data-nashik-clock]');
     if (!el || typeof Intl === 'undefined' || !Intl.DateTimeFormat) return;
@@ -338,7 +441,8 @@
     initMobileMenu();
     initReveals();
     initMagnetic();
-    initSpotlightAndTilt();
+    initHeroCanvas();
+    initHeroTilt();
     initProcessTheatre();
     initClock();
     loadAnalytics();
