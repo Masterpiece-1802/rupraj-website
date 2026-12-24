@@ -17,7 +17,7 @@
 <section class="page-intro paper-grid">
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Careers</span>
+      <a href="/" data-i18n="nav.home">Home</a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="nav.careers">Careers</span>
     </nav>
     <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="careers.page.eyebrow">Careers · Talent bench</span></p>
     <h1 data-i18n="careers.page.title">Good work starts with good people. Tell me what you do.</h1>
@@ -33,21 +33,21 @@
       <article class="card role-card">
         <span class="service-idx">01</span>
         <h2 style="font-size: var(--text-xl);" data-i18n="role.intern">Internship</h2>
-        <p class="muted" style="font-size: var(--text-sm);">
+        <p class="muted" style="font-size: var(--text-sm);" data-i18n="role.intern.d">
           For students and early-stage makers who want hands-on experience designing, structuring, or building real websites.
         </p>
       </article>
       <article class="card role-card">
         <span class="service-idx">02</span>
         <h2 style="font-size: var(--text-xl);" data-i18n="role.part">Part-time</h2>
-        <p class="muted" style="font-size: var(--text-sm);">
+        <p class="muted" style="font-size: var(--text-sm);" data-i18n="role.part.d">
           Project-by-project or flexible weekly collaboration for designers, developers, writers, and operations helpers.
         </p>
       </article>
       <article class="card role-card">
         <span class="service-idx">03</span>
         <h2 style="font-size: var(--text-xl);" data-i18n="role.full">Full-time</h2>
-        <p class="muted" style="font-size: var(--text-sm);">
+        <p class="muted" style="font-size: var(--text-sm);" data-i18n="role.full.d">
           For people interested in longer-term studio work as Rupraj’s client and product workload grows.
         </p>
       </article>
@@ -57,11 +57,11 @@
 
     <div class="editorial-layout">
       <div class="editorial-aside">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Application</span></p>
-        <p class="muted" style="font-size: var(--text-sm);">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="careers.app.label">Application</span></p>
+        <p class="muted" style="font-size: var(--text-sm);" data-i18n="careers.app.hint">
           Resumes are shared as links (Google Drive, portfolio site, GitHub, or similar). No file upload is needed.
         </p>
-        <p class="muted" style="font-size: var(--text-xs);">
+        <p class="muted" style="font-size: var(--text-xs);" data-i18n="careers.app.privacy">
           Privacy note: details are kept on file to contact you about future work. You can ask for deletion at any time by writing to <a href="mailto:ruprajtech@gmail.com">ruprajtech@gmail.com</a>.
         </p>
       </div>
@@ -89,12 +89,12 @@
 
             <div class="form-grid-2">
               <div class="field">
-                <label for="c-name">Full name <span class="req-mark" aria-hidden="true">*</span></label>
+                <label for="c-name"><span data-i18n="form.fullName">Full name</span> <span class="req-mark" aria-hidden="true">*</span></label>
                 <input id="c-name" type="text" name="name" required autocomplete="name">
                 <span class="field-error" data-error-for="name" aria-live="polite"></span>
               </div>
               <div class="field">
-                <label for="c-email">Email <span class="req-mark" aria-hidden="true">*</span></label>
+                <label for="c-email"><span data-i18n="form.email">Email</span> <span class="req-mark" aria-hidden="true">*</span></label>
                 <input id="c-email" type="email" name="email" required autocomplete="email">
                 <span class="field-error" data-error-for="email" aria-live="polite"></span>
               </div>
@@ -102,12 +102,12 @@
 
             <div class="form-grid-2">
               <div class="field">
-                <label for="c-phone">Phone <span class="req-mark" aria-hidden="true">*</span></label>
+                <label for="c-phone"><span data-i18n="form.phone">Phone</span> <span class="req-mark" aria-hidden="true">*</span></label>
                 <input id="c-phone" type="tel" name="phone" required autocomplete="tel">
                 <span class="field-error" data-error-for="phone" aria-live="polite"></span>
               </div>
               <div class="field">
-                <label for="c-age">Age <span class="req-mark" aria-hidden="true">*</span></label>
+                <label for="c-age"><span data-i18n="form.age">Age</span> <span class="req-mark" aria-hidden="true">*</span></label>
                 <input id="c-age" type="number" name="age" min="14" max="80" required>
                 <span class="field-error" data-error-for="age" aria-live="polite"></span>
               </div>
@@ -115,7 +115,7 @@
 
             <div class="form-grid-2">
               <div class="field">
-                <label for="c-qual">Qualification <span class="req-mark" aria-hidden="true">*</span></label>
+                <label for="c-qual"><span data-i18n="form.qual">Qualification</span> <span class="req-mark" aria-hidden="true">*</span></label>
                 <select id="c-qual" name="qualification" required>
                   <option value="">Select qualification</option>
                   <option value="School (10th/12th)">School (10th/12th)</option>
@@ -127,7 +127,7 @@
                 <span class="field-error" data-error-for="qualification" aria-live="polite"></span>
               </div>
               <div class="field">
-                <label for="c-avail">Availability</label>
+                <label for="c-avail" data-i18n="form.avail">Availability</label>
                 <select id="c-avail" name="availability">
                   <option value="Immediately">Immediately</option>
                   <option value="Within 2 weeks">Within 2 weeks</option>
@@ -139,25 +139,25 @@
 
             <div class="form-grid-2">
               <div class="field">
-                <label for="c-city">City <span class="req-mark" aria-hidden="true">*</span></label>
+                <label for="c-city"><span data-i18n="form.city">City</span> <span class="req-mark" aria-hidden="true">*</span></label>
                 <input id="c-city" type="text" name="city" required autocomplete="address-level2">
                 <span class="field-error" data-error-for="city" aria-live="polite"></span>
               </div>
               <div class="field">
-                <label for="c-state">State <span class="req-mark" aria-hidden="true">*</span></label>
+                <label for="c-state"><span data-i18n="form.state">State</span> <span class="req-mark" aria-hidden="true">*</span></label>
                 <input id="c-state" type="text" name="state" required autocomplete="address-level1">
                 <span class="field-error" data-error-for="state" aria-live="polite"></span>
               </div>
             </div>
 
             <div class="field">
-              <label for="c-country">Country <span class="req-mark" aria-hidden="true">*</span></label>
+              <label for="c-country"><span data-i18n="form.country">Country</span> <span class="req-mark" aria-hidden="true">*</span></label>
               <input id="c-country" type="text" name="country" value="India" required autocomplete="country-name">
               <span class="field-error" data-error-for="country" aria-live="polite"></span>
             </div>
 
             <fieldset class="fieldset-clean field">
-              <legend>Engagement type <span class="req-mark" aria-hidden="true">*</span></legend>
+              <legend><span data-i18n="form.engagement">Engagement type</span> <span class="req-mark" aria-hidden="true">*</span></legend>
               <div class="choice-grid">
                 <label class="choice-chip"><input type="radio" name="engagement" value="Internship" checked>Internship</label>
                 <label class="choice-chip"><input type="radio" name="engagement" value="Part-time">Part-time</label>
@@ -166,7 +166,7 @@
             </fieldset>
 
             <fieldset class="fieldset-clean field">
-              <legend>Skills</legend>
+              <legend data-i18n="form.skills">Skills</legend>
               <div class="choice-grid">
                 <label class="choice-chip"><input type="checkbox" name="skills" value="Web design">Web design</label>
                 <label class="choice-chip"><input type="checkbox" name="skills" value="Front-end development">Front-end development</label>
@@ -182,14 +182,14 @@
             </fieldset>
 
             <div class="field">
-              <label for="c-portfolio">Portfolio or resume link</label>
+              <label for="c-portfolio" data-i18n="form.portfolio">Portfolio or resume link</label>
               <input id="c-portfolio" type="url" name="portfolio" placeholder="https://">
               <span class="field-hint">Optional. Make sure link sharing permissions allow viewing.</span>
               <span class="field-error" data-error-for="portfolio" aria-live="polite"></span>
             </div>
 
             <div class="field">
-              <label for="c-message">Tell me about what you do <span class="req-mark" aria-hidden="true">*</span></label>
+              <label for="c-message"><span data-i18n="form.cMessage">Tell me about what you do</span> <span class="req-mark" aria-hidden="true">*</span></label>
               <textarea id="c-message" name="message" required></textarea>
               <span class="field-error" data-error-for="message" aria-live="polite"></span>
             </div>
@@ -205,7 +205,7 @@
             </div>
 
             <div class="btn-row">
-              <button type="submit" class="btn btn-primary" data-submit-btn data-label-idle="Send profile" data-label-busy="Sending…">Send profile</button>
+              <button type="submit" class="btn btn-primary" data-submit-btn data-label-idle="Send profile" data-label-busy="Sending…" data-i18n="form.sendProfile">Send profile</button>
               <span class="field-hint" data-endpoint-hint></span>
             </div>
           </form>

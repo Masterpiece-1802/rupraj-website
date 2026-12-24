@@ -500,6 +500,32 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   font-variant-numeric: tabular-nums;
 }
 
+/* Clickable Browser Window Link */
+.browser-frame-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius-card);
+  transition: transform 320ms var(--ease-editorial), box-shadow var(--dur-med) var(--ease-editorial);
+}
+
+.browser-frame-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.browser-frame-link:hover .browser-frame {
+  border-color: var(--gold-hairline);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.browser-frame-link:hover .browser-open-pill {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #fffcf7;
+  transform: translate(2px, -2px);
+}
+
 /* Browser Window Frame */
 .browser-frame {
   background: var(--paper-elevated);
@@ -507,6 +533,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: var(--card-shadow);
+  transition: border-color var(--dur-fast) var(--ease-editorial), box-shadow var(--dur-med) var(--ease-editorial);
 }
 
 .browser-chrome {

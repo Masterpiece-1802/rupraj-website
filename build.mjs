@@ -209,16 +209,18 @@ function renderBrowserPreview(project, extraClass = '') {
         </div>
       </div>`;
 
-  return `<article class="browser-frame ${extraClass}" data-tilt-card>
-  <div class="browser-chrome">
-    <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="browser-url">${escapeHtml(project.domain)}</span>
-    <span class="${badgeClass}" data-i18n="${badgeKey}">${escapeHtml(project.statusLabel)}</span>
-  </div>
-  <div class="browser-body">
-    ${innerHtml}
-  </div>
-</article>`;
+  return `<a class="browser-frame-link ${extraClass}" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${escapeHtml(project.title)} (${escapeHtml(project.domain)})" data-tilt-card>
+  <article class="browser-frame">
+    <div class="browser-chrome">
+      <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="browser-url">${escapeHtml(project.domain)}</span>
+      <span class="${badgeClass}" data-i18n="${badgeKey}">${escapeHtml(project.statusLabel)}</span>
+    </div>
+    <div class="browser-body">
+      ${innerHtml}
+    </div>
+  </article>
+</a>`;
 }
 
 function renderHeroWindows(projects) {

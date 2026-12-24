@@ -17,7 +17,7 @@
 <section class="page-intro paper-grid">
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span>
+      <a href="/" data-i18n="nav.home">Home</a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="nav.contact">Contact</span>
     </nav>
     <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="contact.page.eyebrow">Start a project</span></p>
     <h1 data-i18n="contact.page.title">Tell me what you’re trying to make.</h1>
@@ -71,15 +71,15 @@
       <section class="brief-builder" aria-label="Brief Builder" data-brief-builder>
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem;">
           <div>
-            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Brief Builder</span></p>
-            <h2 style="font-size: var(--text-xl); margin-top: 0.35rem;">Compose a starter brief</h2>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="brief.label">Brief Builder</span></p>
+            <h2 style="font-size: var(--text-xl); margin-top: 0.35rem;" data-i18n="brief.title">Compose a starter brief</h2>
           </div>
           <div style="display: flex; align-items: center; gap: 0.75rem;">
             <span class="brief-count-pill" data-brief-count>0 selected</span>
             <button type="button" class="quiet-link" data-brief-clear style="background:none;border:0;padding:0 0.25rem;cursor:pointer;">Clear selections</button>
           </div>
         </div>
-        <p class="muted" style="font-size: var(--text-sm);">
+        <p class="muted" style="font-size: var(--text-sm);" data-i18n="brief.lead">
           Tap chips below to fill the matching selections and draft a clean starter message you can edit freely.
         </p>
 
@@ -143,7 +143,7 @@
         </div>
 
         <div class="btn-row">
-          <button type="button" class="btn btn-dark" data-brief-apply>Add brief to message</button>
+          <button type="button" class="btn btn-dark" data-brief-apply data-i18n="brief.apply">Add brief to message</button>
           <span class="field-hint" data-brief-feedback aria-live="polite"></span>
         </div>
       </section>
@@ -170,12 +170,12 @@
 
           <div class="form-grid-2">
             <div class="field">
-              <label for="p-name">Your name <span class="req-mark" aria-hidden="true">*</span></label>
+              <label for="p-name"><span data-i18n="form.name">Your name</span> <span class="req-mark" aria-hidden="true">*</span></label>
               <input id="p-name" type="text" name="name" required autocomplete="name">
               <span class="field-error" data-error-for="name" aria-live="polite"></span>
             </div>
             <div class="field">
-              <label for="p-email">Email <span class="req-mark" aria-hidden="true">*</span></label>
+              <label for="p-email"><span data-i18n="form.email">Email</span> <span class="req-mark" aria-hidden="true">*</span></label>
               <input id="p-email" type="email" name="email" required autocomplete="email">
               <span class="field-error" data-error-for="email" aria-live="polite"></span>
             </div>
@@ -183,19 +183,19 @@
 
           <div class="form-grid-2">
             <div class="field">
-              <label for="p-phone">Phone <span class="req-mark" aria-hidden="true">*</span></label>
+              <label for="p-phone"><span data-i18n="form.phone">Phone</span> <span class="req-mark" aria-hidden="true">*</span></label>
               <input id="p-phone" type="tel" name="phone" required autocomplete="tel">
               <span class="field-error" data-error-for="phone" aria-live="polite"></span>
             </div>
             <div class="field">
-              <label for="p-org">Organisation</label>
+              <label for="p-org" data-i18n="form.org">Organisation</label>
               <input id="p-org" type="text" name="organisation" autocomplete="organization">
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="field">
-              <label for="p-service">Service</label>
+              <label for="p-service" data-i18n="form.service">Service</label>
               <select id="p-service" name="service">
                 <option value="Custom website">Custom website</option>
                 <option value="Landing page">Landing page</option>
@@ -207,7 +207,7 @@
               </select>
             </div>
             <div class="field">
-              <label for="p-budget">Budget range</label>
+              <label for="p-budget" data-i18n="form.budget">Budget range</label>
               <div class="budget-select-row">
                 <select id="p-currency" aria-label="Currency" class="currency-select" data-currency-select>
                   <option value="INR">INR (₹)</option>
@@ -234,7 +234,7 @@
           </div>
 
           <fieldset class="fieldset-clean field">
-            <legend>Features you may need</legend>
+            <legend data-i18n="form.features">Features you may need</legend>
             <div class="choice-grid">
               <label class="choice-chip"><input type="checkbox" name="features" value="Contact form">Contact form</label>
               <label class="choice-chip"><input type="checkbox" name="features" value="Blog / Notes">Blog / Notes</label>
@@ -251,17 +251,17 @@
 
           <div class="form-grid-2">
             <div class="field">
-              <label for="p-launch">Estimated launch date</label>
+              <label for="p-launch" data-i18n="form.launch">Estimated launch date</label>
               <input id="p-launch" type="date" name="launch_date">
             </div>
             <div class="field">
-              <label for="p-refs">Reference websites</label>
+              <label for="p-refs" data-i18n="form.refs">Reference websites</label>
               <input id="p-refs" type="text" name="reference_urls" placeholder="https://example.com">
             </div>
           </div>
 
           <div class="field">
-            <label for="p-message">Project details <span class="req-mark" aria-hidden="true">*</span></label>
+            <label for="p-message"><span data-i18n="form.pMessage">Project details</span> <span class="req-mark" aria-hidden="true">*</span></label>
             <textarea id="p-message" name="message" required></textarea>
             <span class="field-error" data-error-for="message" aria-live="polite"></span>
           </div>
@@ -277,7 +277,7 @@
           </div>
 
           <div class="btn-row">
-            <button type="submit" class="btn btn-primary" data-submit-btn data-label-idle="Send enquiry" data-label-busy="Sending…">Send enquiry</button>
+            <button type="submit" class="btn btn-primary" data-submit-btn data-label-idle="Send enquiry" data-label-busy="Sending…" data-i18n="form.sendEnquiry">Send enquiry</button>
             <span class="field-hint" data-endpoint-hint></span>
           </div>
         </form>
