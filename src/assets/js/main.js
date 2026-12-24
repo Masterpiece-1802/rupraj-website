@@ -152,29 +152,76 @@
     });
   }
 
-  /* 5. Scroll reveals via IntersectionObserver */
+  /* 5. Safe progressive scroll reveals (never hides content above fold or on jump scroll) */
   function initReveals() {
-    const targets = document.querySelectorAll('[data-reveal], [data-clip-reveal], [data-rise-reveal]');
+    const targets = Array.from(
+      document.querySelectorAll('[data-reveal], [data-clip-reveal], [data-rise-reveal]')
+    );
     if (!targets.length) return;
 
+    function reveal(el) {
+      el.classList.add('is-visible');
+    }
+
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      targets.forEach((el) => el.classList.add('is-visible'));
+      targets.forEach(reveal);
       return;
     }
+
+    const viewportLimit = window.innerHeight * 1.05;
+    const belowFold = [];
+
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < viewportLimit) {
+        reveal(el);
+      } else {
+        if (!el.hasAttribute('data-reveal')) {
+          el.classList.add('will-reveal');
+        }
+        belowFold.push(el);
+      }
+    });
+
+    if (!belowFold.length) return;
 
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            reveal(entry.target);
             obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0, rootMargin: '0px 0px 96px 0px' }
     );
 
-    targets.forEach((el) => observer.observe(el));
+    belowFold.forEach((el) => observer.observe(el));
+
+    // Scroll sweep safety net so rapid scroll jumps never strand an element hidden
+    let sweepPending = false;
+    function sweep() {
+      sweepPending = false;
+      belowFold.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 96) {
+          reveal(el);
+          observer.unobserve(el);
+        }
+      });
+    }
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!sweepPending) {
+          sweepPending = true;
+          window.requestAnimationFrame(sweep);
+        }
+      },
+      { passive: true }
+    );
   }
 
   /* 6. Gentle magnetic primary button (fine pointer desktop only) */
@@ -193,7 +240,42 @@
     });
   }
 
-  /* 7. Live Nashik IST clock in footer */
+  /* 7. Interactive Process Theatre tabs (click, tap, keyboard) */
+  function initProcessTheatre() {
+    const root = document.querySelector('[data-process-theatre]');
+    if (!root) return;
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+
+    function activate(tab, moveFocus) {
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+      });
+      const targetId = tab.getAttribute('aria-controls');
+      panels.forEach((p) => {
+        p.hidden = p.id !== targetId;
+      });
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          activate(tabs[(idx + 1) % tabs.length], true);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activate(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+        }
+      });
+    });
+  }
+
+  /* 8. Live Nashik IST clock in footer */
   function initClock() {
     const el = document.querySelector('[data-nashik-clock]');
     if (!el || typeof Intl === 'undefined' || !Intl.DateTimeFormat) return;
@@ -218,6 +300,7 @@
     initMobileMenu();
     initReveals();
     initMagnetic();
+    initProcessTheatre();
     initClock();
     loadAnalytics();
   }

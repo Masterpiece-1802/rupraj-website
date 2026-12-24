@@ -496,39 +496,59 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 /* Elevated typographic browser-window fallback */
 .browser-typo {
   position: relative;
-  padding: clamp(1.1rem, 2.5vw, 1.9rem);
+  padding: clamp(1.1rem, 2.5vw, 1.95rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   height: 100%;
   overflow: hidden;
   background:
-    radial-gradient(circle at 92% 18%, rgba(230, 59, 31, 0.12), transparent 52%),
-    linear-gradient(150deg, #fbf8f2 0%, #efe7d9 100%);
+    radial-gradient(circle at 90% 15%, rgba(230, 59, 31, 0.14), transparent 52%),
+    linear-gradient(155deg, #fcf9f4 0%, #ede4d4 100%);
   color: #101010;
 }
 
 .browser-typo.is-dark {
   background:
-    radial-gradient(circle at 88% 20%, rgba(200, 255, 61, 0.16), transparent 52%),
-    radial-gradient(circle at 10% 90%, rgba(230, 59, 31, 0.18), transparent 48%),
-    linear-gradient(160deg, #17171a 0%, #0b0b0c 100%);
+    radial-gradient(circle at 86% 22%, rgba(200, 255, 61, 0.18), transparent 52%),
+    radial-gradient(circle at 8% 92%, rgba(230, 59, 31, 0.22), transparent 50%),
+    linear-gradient(160deg, #17171b 0%, #09090b 100%);
   color: #f4efe6;
 }
 
-.browser-typo-orb {
+.preview-art {
   position: absolute;
-  right: -32px;
-  bottom: -44px;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  border: 1px solid rgba(16, 16, 16, 0.1);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   pointer-events: none;
+  z-index: 0;
 }
 
-.browser-typo.is-dark .browser-typo-orb {
-  border-color: rgba(200, 255, 61, 0.22);
+.browser-open-pill {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(16, 16, 16, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #101010;
+  transition: transform var(--dur-fast) var(--ease-editorial), background-color var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
+}
+
+.browser-typo.is-dark .browser-open-pill {
+  border-color: rgba(244, 239, 230, 0.28);
+  color: #f4efe6;
+}
+
+.browser-frame:hover .browser-open-pill {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #faf7f1;
+  transform: translate(2px, -2px);
 }
 
 .browser-typo-top,

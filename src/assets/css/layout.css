@@ -231,7 +231,7 @@
   flex-shrink: 0;
 }
 
-.header-cta {
+.site-header .header-cta {
   display: none;
 }
 
@@ -240,7 +240,7 @@
     display: flex;
   }
 
-  .header-cta {
+  .site-header .header-cta {
     display: inline-flex;
   }
 
@@ -266,15 +266,29 @@
 }
 
 @media (max-width: 400px) {
+  .header-inner {
+    gap: 0.4rem;
+  }
+  .header-actions {
+    gap: 0.3rem;
+  }
+  .brand-seal {
+    width: 30px;
+    height: 30px;
+  }
+  .brand-seal img {
+    width: 30px;
+    height: 30px;
+  }
+  .brand-wordmark {
+    font-size: 1.32rem;
+  }
   .menu-toggle-label {
     display: none;
   }
   .menu-toggle {
     padding: 0;
     justify-content: center;
-  }
-  .brand-wordmark {
-    font-size: 1.4rem;
   }
 }
 

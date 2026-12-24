@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,6 +42,30 @@ function copyDir(src, dest) {
   }
 }
 
+function buildAssetHashes(dir, base = dir, map = new Map()) {
+  if (!fs.existsSync(dir)) return map;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      buildAssetHashes(fullPath, base, map);
+    } else if (!entry.name.startsWith('.DS_Store')) {
+      const rel = '/assets/' + path.relative(base, fullPath).replace(/\\/g, '/');
+      const buf = fs.readFileSync(fullPath);
+      const hash = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
+      map.set(rel, hash);
+    }
+  }
+  return map;
+}
+
+function applyAssetVersions(html, assetHashes) {
+  return html.replace(/(href|src)="(\/assets\/[^"?#]+)"/g, (full, attr, assetPath) => {
+    const hash = assetHashes.get(assetPath);
+    if (!hash) return full;
+    return `${attr}="${assetPath}?v=${hash}"`;
+  });
+}
+
 function walkFiles(dir, base = dir) {
   let results = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -64,8 +89,29 @@ function escapeHtml(str = '') {
 
 function loadProjects() {
   const filePath = path.join(DATA_DIR, 'projects.json');
-  const raw = fs.readFileSync(filePath, 'utf8');
-  return JSON.parse(raw);
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+}
+
+function renderArtworkSvg(project) {
+  if (project.visualTheme === 'dark') {
+    return `<svg class="preview-art" viewBox="0 0 360 225" fill="none" aria-hidden="true">
+      <circle cx="292" cy="52" r="78" stroke="rgba(200,255,61,0.22)" stroke-width="1"/>
+      <circle cx="292" cy="52" r="46" stroke="rgba(200,255,61,0.18)" stroke-dasharray="3 6" stroke-width="1"/>
+      <path d="M292 28v10M292 66v10M268 52h10M306 52h10" stroke="rgba(200,255,61,0.55)" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="292" cy="52" r="3" fill="#C8FF3D"/>
+      <circle cx="48" cy="186" r="68" stroke="rgba(230,59,31,0.24)" stroke-width="1"/>
+      <circle cx="240" cy="168" r="2.5" fill="rgba(244,239,230,0.45)"/>
+      <circle cx="195" cy="40" r="2" fill="rgba(244,239,230,0.35)"/>
+      <circle cx="322" cy="138" r="2" fill="rgba(255,91,62,0.7)"/>
+    </svg>`;
+  }
+  return `<svg class="preview-art" viewBox="0 0 360 225" fill="none" aria-hidden="true">
+    <path d="M210 225V120a78 78 0 0 1 156 0v105" stroke="rgba(185,43,19,0.20)" stroke-width="1"/>
+    <path d="M236 225V124a52 52 0 0 1 104 0v101" stroke="rgba(16,16,16,0.10)" stroke-width="1"/>
+    <circle cx="288" cy="96" r="26" fill="rgba(230,59,31,0.11)"/>
+    <line x1="0" y1="168" x2="360" y2="168" stroke="rgba(16,16,16,0.06)" stroke-width="1"/>
+    <path d="M24 196 C 68 184, 108 206, 154 192" stroke="rgba(185,43,19,0.42)" stroke-width="1.3" stroke-linecap="round"/>
+  </svg>`;
 }
 
 function renderBrowserPreview(project, extraClass = '') {
@@ -73,19 +119,20 @@ function renderBrowserPreview(project, extraClass = '') {
   const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
   const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
   const darkClass = project.visualTheme === 'dark' ? ' is-dark' : '';
-  const chipsHtml = Array.isArray(project.previewChips) && project.previewChips.length
-    ? `<div class="browser-chips" aria-hidden="true">${project.previewChips
-        .map((c) => `<span class="browser-chip">${escapeHtml(c)}</span>`)
-        .join('')}</div>`
-    : '';
+  const chipsHtml =
+    Array.isArray(project.previewChips) && project.previewChips.length
+      ? `<div class="browser-chips" aria-hidden="true">${project.previewChips
+          .map((c) => `<span class="browser-chip">${escapeHtml(c)}</span>`)
+          .join('')}</div>`
+      : '';
 
   const innerHtml = project.screenshot
     ? `<img src="${escapeHtml(project.screenshot)}" alt="${escapeHtml(project.screenshotAlt || project.title)}" width="960" height="600" loading="lazy" decoding="async">`
     : `<div class="browser-typo${darkClass}">
-        <div class="browser-typo-orb" aria-hidden="true"></div>
+        ${renderArtworkSvg(project)}
         <div class="browser-typo-top">
           <span class="browser-typo-kicker"${project.kickerKey ? ` data-i18n="${escapeHtml(project.kickerKey)}"` : ''}>${escapeHtml(project.kicker)}</span>
-          <span class="browser-typo-wire" aria-hidden="true"><i></i><i></i></span>
+          <span class="browser-typo-wire" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
         <div class="browser-typo-main">
           <p class="browser-typo-title">${escapeHtml(project.title)}</p>
@@ -94,7 +141,7 @@ function renderBrowserPreview(project, extraClass = '') {
         </div>
         <div class="browser-typo-foot">
           <span class="browser-typo-kicker">${escapeHtml(project.domain)}</span>
-          <span class="browser-arrow" aria-hidden="true">↗</span>
+          <span class="browser-open-pill" aria-hidden="true">↗</span>
         </div>
       </div>`;
 
@@ -112,12 +159,10 @@ function renderBrowserPreview(project, extraClass = '') {
 
 function renderHeroWindows(projects) {
   const featured = projects.filter((p) => p.featured).slice(0, 2);
-  const first = featured[0];
-  const second = featured[1];
-  return [
-    first ? renderBrowserPreview(first, 'hero-win-primary') : '',
-    second ? renderBrowserPreview(second, 'hero-win-secondary') : '',
-  ].join('\n');
+  const parts = [];
+  if (featured[0]) parts.push(renderBrowserPreview(featured[0], 'hero-win-primary'));
+  if (featured[1]) parts.push(renderBrowserPreview(featured[1], 'hero-win-secondary'));
+  return parts.join('\n');
 }
 
 function renderHomeWorkCards(projects) {
@@ -128,7 +173,6 @@ function renderHomeWorkCards(projects) {
       const isDev = p.status === 'dev';
       const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
       const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
-      const btnClass = isDev ? 'text-link' : 'text-link';
       return `<article class="card work-home-card work-tilt" data-rise-reveal>
   <span class="corner-mark tl" aria-hidden="true"></span>
   <span class="corner-mark br" aria-hidden="true"></span>
@@ -142,7 +186,7 @@ function renderHomeWorkCards(projects) {
     <p class="muted"${p.summaryKey ? ` data-i18n="${escapeHtml(p.summaryKey)}"` : ''}>${escapeHtml(p.summary)}</p>
     <p class="work-role-line"><strong data-i18n="work.rolePrefix">What I did:</strong> <span${p.roleKey ? ` data-i18n="${escapeHtml(p.roleKey)}"` : ''}>${escapeHtml(p.role)}</span></p>
     <div class="work-card-foot">
-      <a class="${btnClass}" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"${p.ctaKey ? ` data-i18n="${escapeHtml(p.ctaKey)}"` : ''}>${escapeHtml(p.ctaLabel)}</a>
+      <a class="text-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"${p.ctaKey ? ` data-i18n="${escapeHtml(p.ctaKey)}"` : ''}>${escapeHtml(p.ctaLabel)}</a>
       <a class="quiet-link" href="/work/#${escapeHtml(p.slug)}" data-i18n="work.detailsLink">Case notes</a>
     </div>
   </div>
@@ -210,6 +254,7 @@ function renderWorkCaseStudies(projects) {
   <span class="corner-mark tl" aria-hidden="true"></span>
   <span class="corner-mark br" aria-hidden="true"></span>
   <div class="work-media">
+    <span class="work-big-index" aria-hidden="true">${num}</span>
     ${renderBrowserPreview(p, 'work-tilt')}
   </div>
   <div class="work-info">
@@ -270,20 +315,32 @@ function loadPartials() {
   return partials;
 }
 
-function renderTemplate(tpl, data, partials) {
-  let out = tpl.replace(/\{\{>\s*([a-zA-Z0-9_-]+)\s*\}\}/g, (_, name) => {
+/*
+ * Single-pass token expander:
+ * - {{{key}}} inserts raw trusted HTML verbatim
+ * - {{key}} inserts HTML-escaped text
+ * Because both forms match in ONE single regex pass, raw HTML injected by
+ * {{{key}}} is NEVER re-scanned or escaped by {{key}}.
+ */
+function expandTokens(str, data) {
+  return str.replace(/\{\{\{\s*([a-zA-Z0-9_]+)\s*\}\}\}|\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, rawKey, escKey) => {
+    if (rawKey) {
+      return data[rawKey] !== undefined ? String(data[rawKey]) : '';
+    }
+    if (escKey) {
+      return data[escKey] !== undefined ? escapeHtml(data[escKey]) : '';
+    }
+    return '';
+  });
+}
+
+function injectPartials(shell, partials) {
+  return shell.replace(/\{\{>\s*([a-zA-Z0-9_-]+)\s*\}\}/g, (_, name) => {
     if (!(name in partials)) {
       throw new Error(`Unknown partial: ${name}`);
     }
     return partials[name];
   });
-  out = out.replace(/\{\{\{\s*([a-zA-Z0-9_]+)\s*\}\}\}/g, (_, key) => {
-    return data[key] !== undefined ? String(data[key]) : '';
-  });
-  out = out.replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, key) => {
-    return data[key] !== undefined ? escapeHtml(data[key]) : '';
-  });
-  return out;
 }
 
 function buildOrgGraph(projects) {
@@ -378,11 +435,7 @@ function buildJsonLd(meta, canonical, projects) {
   const bc = buildBreadcrumbNode(meta.breadcrumbs, canonical);
   if (bc) graph.push(bc);
 
-  const payload = {
-    '@context': 'https://schema.org',
-    '@graph': graph,
-  };
-  return JSON.stringify(payload, null, 2).replace(/</g, '\\u003c');
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
 }
 
 function buildSitemap(entries) {
@@ -390,11 +443,24 @@ function buildSitemap(entries) {
     .filter((e) => e.sitemap !== false)
     .map((e) => {
       const loc = `${SITE_URL}${e.route}`;
-      const priority = e.route === '/' ? '1.0' : e.route.startsWith('/notes/') && e.route !== '/notes/' ? '0.7' : '0.8';
+      const priority =
+        e.route === '/' ? '1.0' : e.route.startsWith('/notes/') && e.route !== '/notes/' ? '0.7' : '0.8';
       return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${e.lastmod || BUILD_DATE}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
     });
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+}
+
+function assertCleanHtml(html, relPath) {
+  if (/\{\{|\}\}/.test(html)) {
+    throw new Error(`Unrendered template braces found in ${relPath}`);
+  }
+  if (/\{&lt;|&lt;(article|div|section|span|header|footer|button|ul|li|p|h[1-6]|a)\b/i.test(html)) {
+    throw new Error(`Accidentally escaped HTML tag found in ${relPath}`);
+  }
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) {
+    throw new Error(`Expected exactly one <h1> in ${relPath}`);
+  }
 }
 
 function main() {
@@ -403,6 +469,7 @@ function main() {
 
   const projects = loadProjects();
   const partials = loadPartials();
+  const assetHashes = buildAssetHashes(ASSETS_DIR);
   const pageFiles = walkFiles(PAGES_DIR);
   const seenTitles = new Map();
   const seenDescriptions = new Map();
@@ -412,6 +479,25 @@ function main() {
   const homeWorkCards = renderHomeWorkCards(projects);
   const workFilters = renderWorkFilters(projects);
   const workCaseStudies = renderWorkCaseStudies(projects);
+
+  const shellTemplate = injectPartials(
+    `<!doctype html>
+<html lang="en-IN" data-theme="light">
+<head>
+{{> head}}
+</head>
+<body class="{{bodyClass}}">
+{{> header}}
+<main id="main" tabindex="-1">
+{{{content}}}
+</main>
+{{> footer}}
+{{> scripts}}
+</body>
+</html>
+`,
+    partials
+  );
 
   for (const { fullPath, relPath } of pageFiles) {
     const raw = fs.readFileSync(fullPath, 'utf8');
@@ -450,7 +536,6 @@ function main() {
       jsonLd: jsonLdRaw,
       bodyClass: meta.bodyClass || '',
       extraScripts: extraScriptsHtml,
-      content,
       year: String(CURRENT_YEAR),
       projectCount: String(projects.length).padStart(2, '0'),
       heroWindows,
@@ -466,25 +551,13 @@ function main() {
       activeFaq: activeKey === 'faq' ? 'aria-current="page"' : '',
     };
 
-    const shell = `<!doctype html>
-<html lang="en-IN" data-theme="light">
-<head>
-{{> head}}
-</head>
-<body class="{{bodyClass}}">
-{{> header}}
-<main id="main" tabindex="-1">
-{{{content}}}
-</main>
-{{> footer}}
-{{> scripts}}
-</body>
-</html>
-`;
+    // Expand page content tokens first, then shell tokens (single pass each — zero double-escaping)
+    const renderedContent = expandTokens(content, data);
+    const fullData = { ...data, content: renderedContent };
+    const finalRaw = expandTokens(shellTemplate, fullData);
+    const finalHtml = applyAssetVersions(finalRaw, assetHashes);
 
-    // Two-pass render so partials and page data placeholders both resolve cleanly
-    const withPartials = renderTemplate(shell, data, partials);
-    const finalHtml = renderTemplate(withPartials, data, partials);
+    assertCleanHtml(finalHtml, relPath);
 
     const outPath = path.join(DIST_DIR, relPath);
     ensureDir(path.dirname(outPath));
@@ -503,7 +576,9 @@ function main() {
   const sitemapXml = buildSitemap(sitemapEntries);
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
-  console.log(`Built ${pageFiles.length} pages, ${projects.length} projects, and sitemap (${sitemapEntries.filter((e) => e.sitemap).length} URLs) into dist/`);
+  console.log(
+    `Built ${pageFiles.length} pages, ${projects.length} projects, ${assetHashes.size} hashed assets, and sitemap (${sitemapEntries.filter((e) => e.sitemap).length} URLs) into dist/`
+  );
 }
 
 main();

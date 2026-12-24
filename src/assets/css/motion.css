@@ -4,9 +4,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Vermilion signature line draw */
+  /*
+   * Safe reveal choreography:
+   * Elements are ALWAYS fully visible by default (no-JS, fast scroll, or accessibility trees).
+   * Only elements flagged by JS with `.will-reveal` (strictly below the fold)
+   * animate softly as they enter the viewport.
+   */
   .vermilion-rule[data-reveal] {
-    transform: scaleX(0.18);
+    transform: scaleX(0.28);
     transition: transform var(--dur-slow) var(--ease-editorial);
   }
 
@@ -14,30 +19,17 @@
     transform: scaleX(1);
   }
 
-  /* Clip-path scroll reveal */
-  [data-clip-reveal] {
-    clip-path: inset(0 0 100% 0);
+  .will-reveal[data-clip-reveal],
+  .will-reveal[data-rise-reveal] {
     opacity: 0;
+    transform: translateY(18px);
     transition:
-      clip-path 700ms var(--ease-editorial),
-      opacity 520ms var(--ease-editorial);
+      opacity 540ms var(--ease-editorial),
+      transform 540ms var(--ease-editorial);
   }
 
-  [data-clip-reveal].is-visible {
-    clip-path: inset(0 0 0% 0);
-    opacity: 1;
-  }
-
-  /* Soft rise reveal */
-  [data-rise-reveal] {
-    opacity: 0;
-    transform: translateY(20px);
-    transition:
-      opacity 580ms var(--ease-editorial),
-      transform 580ms var(--ease-editorial);
-  }
-
-  [data-rise-reveal].is-visible {
+  .will-reveal[data-clip-reveal].is-visible,
+  .will-reveal[data-rise-reveal].is-visible {
     opacity: 1;
     transform: translateY(0);
   }
@@ -96,7 +88,7 @@
 
     .work-media .work-tilt:hover,
     .work-media .work-tilt:focus-within {
-      transform: rotate(-1.4deg) translateY(-4px);
+      transform: rotate(-1.2deg) translateY(-4px);
       box-shadow: var(--card-shadow-hover);
     }
   }
@@ -123,7 +115,8 @@
 @media (prefers-reduced-motion: reduce) {
   .vermilion-rule[data-reveal],
   [data-clip-reveal],
-  [data-rise-reveal] {
+  [data-rise-reveal],
+  .will-reveal {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;

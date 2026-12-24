@@ -11,6 +11,17 @@
     const applyBtn = builder.querySelector('[data-brief-apply]');
     const clearBtn = builder.querySelector('[data-brief-clear]');
     const feedback = builder.querySelector('[data-brief-feedback]');
+    const countPill = builder.querySelector('[data-brief-count]');
+
+    function updateCount() {
+      if (!countPill) return;
+      const total =
+        (state.service ? 1 : 0) +
+        (state.budget ? 1 : 0) +
+        (state.timeline ? 1 : 0) +
+        state.features.size;
+      countPill.textContent = `${total} selected`;
+    }
 
     const state = {
       service: '',
@@ -72,6 +83,7 @@
           }
 
           syncFormInputs();
+          updateCount();
           if (feedback) feedback.textContent = '';
         });
       });
@@ -101,6 +113,7 @@
         builder.querySelectorAll('.brief-chip').forEach((btn) => {
           btn.setAttribute('aria-pressed', 'false');
         });
+        updateCount();
         if (feedback) feedback.textContent = 'Selections cleared.';
       });
     }
