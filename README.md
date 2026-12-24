@@ -22,6 +22,12 @@ Open `http://localhost:8000/`.
 - Marathi and Hindi UI translations live in `src/assets/js/i18n.js`.
 - Run `node build.mjs` after every change; `dist/` and `dist/sitemap.xml` are rebuilt from `src/`.
 
+## Testimonials (`src/data/testimonials.json`)
+The nine names you provided are already structured inside `src/data/testimonials.json` with `verified: false` and empty `quote` fields so no unverified words are published on the live site.
+1. Paste each person’s real words into their `"quote"` field (and optional `"role"`).
+2. Change `"verified": false` to `"verified": true`.
+3. Run `node build.mjs` and push to GitHub — the scrolling gold-rimmed Testimonials marquee renders on the homepage during the build.
+
 ## Adding a new project (takes 1 minute)
 All projects live in one single file: **`src/data/projects.json`**.
 1. Copy one entry in `src/data/projects.json` and fill in `slug`, `title`, `url`, `domain`, `status` (`"live"` or `"dev"`), `category`, `kicker`, `heroDesc`, `summary`, `fullDesc`, `role`, `scope`, `ctaLabel`, `visualTheme` (`"light"` or `"dark"`), `featured` (`true` to show on Home), and optional `screenshot` (e.g. `"/assets/img/work/my-site.webp"`).

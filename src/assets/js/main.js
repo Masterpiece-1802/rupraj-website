@@ -246,12 +246,16 @@
     if (!root) return;
     const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
     const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+    const progressFill = document.querySelector('[data-theatre-progress]');
 
     function activate(tab, moveFocus) {
-      tabs.forEach((t) => {
+      tabs.forEach((t, i) => {
         const selected = t === tab;
         t.setAttribute('aria-selected', String(selected));
         t.tabIndex = selected ? 0 : -1;
+        if (selected && progressFill) {
+          progressFill.style.width = `${((i + 1) / tabs.length) * 100}%`;
+        }
       });
       const targetId = tab.getAttribute('aria-controls');
       panels.forEach((p) => {
@@ -275,7 +279,41 @@
     });
   }
 
-  /* 8. Live Nashik IST clock in footer */
+  /* 8. Liquid cursor spotlight & gentle 3D tilt (fine pointer desktop only) */
+  function initSpotlightAndTilt() {
+    if (prefersReducedMotion || !finePointer) return;
+
+    document.querySelectorAll('[data-spotlight]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+        el.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+      });
+    });
+
+    document.querySelectorAll('[data-tilt-card]').forEach((card) => {
+      const baseAngle = card.classList.contains('hero-win-primary')
+        ? -1.8
+        : card.classList.contains('hero-win-secondary')
+        ? 2.2
+        : 0;
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (-py * 7).toFixed(2);
+        const ry = (px * 8).toFixed(2);
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${(baseAngle * 0.2).toFixed(2)}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* 9. Live Nashik IST clock in footer */
   function initClock() {
     const el = document.querySelector('[data-nashik-clock]');
     if (!el || typeof Intl === 'undefined' || !Intl.DateTimeFormat) return;
@@ -300,6 +338,7 @@
     initMobileMenu();
     initReveals();
     initMagnetic();
+    initSpotlightAndTilt();
     initProcessTheatre();
     initClock();
     loadAnalytics();

@@ -87,6 +87,60 @@ function escapeHtml(str = '') {
     .replace(/"/g, '&quot;');
 }
 
+function loadTestimonials() {
+  const filePath = path.join(DATA_DIR, 'testimonials.json');
+  if (!fs.existsSync(filePath)) return [];
+  const list = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  return Array.isArray(list) ? list : [];
+}
+
+function getInitials(name = '') {
+  return String(name)
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0] || '')
+    .join('')
+    .toUpperCase();
+}
+
+function renderTestimonialsSection(items) {
+  const ready = items.filter((t) => t && t.verified === true && String(t.quote || '').trim().length > 0);
+  if (!ready.length) return '';
+
+  const renderCard = (t) => `<article class="testi-card" data-spotlight>
+  <span class="testi-quote-mark" aria-hidden="true">“</span>
+  <p class="testi-text">${escapeHtml(t.quote)}</p>
+  <div class="testi-author">
+    <span class="testi-avatar" aria-hidden="true">${escapeHtml(getInitials(t.name))}</span>
+    <div>
+      <p class="testi-name">${escapeHtml(t.name)}</p>
+      ${t.role ? `<p class="testi-role">${escapeHtml(t.role)}</p>` : ''}
+    </div>
+  </div>
+</article>`;
+
+  const rowCards = ready.map(renderCard).join('\n');
+  return `<section class="section testi-section" aria-label="Client words">
+  <div class="vermilion-rule" data-reveal aria-hidden="true"></div>
+  <div class="container editorial-layout" style="padding-top: var(--space-7); margin-bottom: var(--space-6);">
+    <div class="editorial-aside">
+      <span class="section-num">04</span>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="home.testi.label">Kind words</span></p>
+    </div>
+    <div class="editorial-body">
+      <h2 data-i18n="home.testi.title">People who worked with Rupraj</h2>
+    </div>
+  </div>
+  <div class="testi-marquee">
+    <div class="testi-track">
+      ${rowCards}
+      ${rowCards}
+    </div>
+  </div>
+</section>`;
+}
+
 function loadProjects() {
   const filePath = path.join(DATA_DIR, 'projects.json');
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -110,7 +164,7 @@ function renderArtworkSvg(project) {
     <path d="M236 225V124a52 52 0 0 1 104 0v101" stroke="rgba(16,16,16,0.10)" stroke-width="1"/>
     <circle cx="288" cy="96" r="26" fill="rgba(230,59,31,0.11)"/>
     <line x1="0" y1="168" x2="360" y2="168" stroke="rgba(16,16,16,0.06)" stroke-width="1"/>
-    <path d="M24 196 C 68 184, 108 206, 154 192" stroke="rgba(185,43,19,0.42)" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M210 198 C 244 188, 274 206, 312 194" stroke="rgba(185,43,19,0.34)" stroke-width="1.2" stroke-linecap="round"/>
   </svg>`;
 }
 
@@ -145,7 +199,7 @@ function renderBrowserPreview(project, extraClass = '') {
         </div>
       </div>`;
 
-  return `<article class="browser-frame ${extraClass}">
+  return `<article class="browser-frame ${extraClass}" data-tilt-card data-spotlight>
   <div class="browser-chrome">
     <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
     <span class="browser-url">${escapeHtml(project.domain)}</span>
@@ -173,7 +227,7 @@ function renderHomeWorkCards(projects) {
       const isDev = p.status === 'dev';
       const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
       const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
-      return `<article class="card work-home-card work-tilt" data-rise-reveal>
+      return `<article class="card work-home-card work-tilt" data-spotlight data-rise-reveal>
   <span class="corner-mark tl" aria-hidden="true"></span>
   <span class="corner-mark br" aria-hidden="true"></span>
   ${renderBrowserPreview(p, 'work-home-preview')}
@@ -250,7 +304,7 @@ function renderWorkCaseStudies(projects) {
             </div>`
           : '';
 
-      return `<article id="${escapeHtml(p.slug)}" class="work-card is-featured${flipped}" data-project-status="${escapeHtml(p.status)}" data-rise-reveal>
+      return `<article id="${escapeHtml(p.slug)}" class="work-card is-featured${flipped}" data-project-status="${escapeHtml(p.status)}" data-spotlight data-rise-reveal>
   <span class="corner-mark tl" aria-hidden="true"></span>
   <span class="corner-mark br" aria-hidden="true"></span>
   <div class="work-media">
@@ -468,6 +522,7 @@ function main() {
   ensureDir(DIST_DIR);
 
   const projects = loadProjects();
+  const testimonials = loadTestimonials();
   const partials = loadPartials();
   const assetHashes = buildAssetHashes(ASSETS_DIR);
   const pageFiles = walkFiles(PAGES_DIR);
@@ -479,6 +534,7 @@ function main() {
   const homeWorkCards = renderHomeWorkCards(projects);
   const workFilters = renderWorkFilters(projects);
   const workCaseStudies = renderWorkCaseStudies(projects);
+  const testimonialsSection = renderTestimonialsSection(testimonials);
 
   const shellTemplate = injectPartials(
     `<!doctype html>
@@ -542,6 +598,7 @@ function main() {
       homeWorkCards,
       workFilters,
       workCaseStudies,
+      testimonialsSection,
       activeWork: activeKey === 'work' ? 'aria-current="page"' : '',
       activeServices: activeKey === 'services' ? 'aria-current="page"' : '',
       activeAbout: activeKey === 'about' ? 'aria-current="page"' : '',

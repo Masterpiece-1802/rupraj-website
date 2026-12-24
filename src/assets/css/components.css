@@ -24,6 +24,15 @@
   border: 1px solid var(--rule-strong);
   background: var(--paper-elevated);
   width: fit-content;
+  max-width: 100%;
+}
+
+@media (max-width: 400px) {
+  .eyebrow-pill {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.34rem 0.72rem;
+  }
 }
 
 .section-dark .eyebrow {
@@ -88,26 +97,49 @@
 }
 
 .btn-primary {
-  background: var(--btn-primary-bg);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--btn-primary-bg) 0%, #99200d 100%);
   color: var(--btn-primary-fg);
-  box-shadow: 0 6px 20px rgba(185, 43, 19, 0.22);
+  border-color: rgba(224, 184, 102, 0.35);
+  box-shadow: 0 10px 28px rgba(180, 40, 18, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 22%, rgba(255, 240, 200, 0.36) 50%, transparent 78%);
+  transform: translateX(-130%);
+  transition: transform 620ms var(--ease-editorial);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.btn-primary:focus-visible::after {
+  transform: translateX(130%);
 }
 
 .btn-primary:hover {
   background: var(--btn-primary-hover-bg);
   color: var(--btn-primary-hover-fg);
-  box-shadow: 0 10px 26px rgba(16, 16, 16, 0.18);
+  border-color: var(--gold-hairline);
+  box-shadow: 0 14px 34px rgba(16, 16, 16, 0.24);
 }
 
 .btn-secondary {
-  background: transparent;
+  background: var(--paper-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--ink);
   border-color: var(--rule-strong);
+  box-shadow: var(--glass-specular);
 }
 
 .btn-secondary:hover {
-  border-color: var(--ink);
-  background: var(--paper-elevated);
+  border-color: var(--gold);
+  background: var(--paper-solid);
+  transform: translateY(-2px);
 }
 
 .section-dark .btn-secondary {
@@ -321,19 +353,55 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   }
 }
 
-/* Editorial Card with optional print registration corner marks */
+/* Frosted luxury glass card with liquid cursor spotlight */
 .card {
   position: relative;
+  overflow: hidden;
   background: var(--paper-elevated);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
   border: 1px solid var(--rule-light);
   border-radius: var(--radius-card);
   padding: clamp(1.25rem, 2.5vw, 2rem);
-  box-shadow: var(--card-shadow);
-  transition: border-color var(--dur-fast) var(--ease-editorial), box-shadow var(--dur-med) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial);
+  box-shadow: var(--card-shadow), var(--glass-specular);
+  transition:
+    border-color var(--dur-fast) var(--ease-editorial),
+    box-shadow var(--dur-med) var(--ease-editorial),
+    transform var(--dur-med) var(--ease-editorial);
 }
 
 .card:hover {
-  border-color: var(--rule-strong);
+  border-color: var(--gold-hairline);
+}
+
+[data-spotlight] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-spotlight]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms var(--ease-editorial);
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color),
+    var(--spotlight-edge) 42%,
+    transparent 74%
+  );
+  z-index: 0;
+}
+
+[data-spotlight]:hover::before {
+  opacity: 1;
+}
+
+[data-spotlight] > * {
+  position: relative;
+  z-index: 1;
 }
 
 .section-dark .card {
@@ -343,22 +411,23 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 .corner-mark {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 13px;
+  height: 13px;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.72;
+  z-index: 2;
 }
 
 .corner-mark.tl {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid var(--vermilion);
-  border-left: 2px solid var(--vermilion);
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--gold);
+  border-left: 2px solid var(--gold);
 }
 
 .corner-mark.br {
-  bottom: -1px;
-  right: -1px;
+  bottom: 0;
+  right: 0;
   border-bottom: 2px solid var(--vermilion);
   border-right: 2px solid var(--vermilion);
 }
@@ -650,44 +719,60 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   background: linear-gradient(90deg, var(--vermilion) 0%, var(--vermilion) 36%, var(--rule-dark) 36%, var(--rule-dark) 100%);
 }
 
-/* Marquee band */
-.marquee {
-  border-top: 1px solid var(--rule-light);
-  border-bottom: 1px solid var(--rule-light);
-  background: var(--paper-elevated);
+/* Angled luxury obsidian + gold ribbon marquee */
+.marquee-wrap {
+  position: relative;
+  padding-block: 1.4rem;
   overflow: hidden;
-  padding-block: 1.05rem;
+  z-index: 2;
+}
+
+.marquee {
+  background: #0c0c0e;
+  color: #f5f0e7;
+  border-top: 1px solid rgba(224, 184, 102, 0.42);
+  border-bottom: 1px solid rgba(224, 184, 102, 0.42);
+  overflow: hidden;
+  padding-block: 1.15rem;
+  box-shadow: 0 18px 42px rgba(16, 12, 8, 0.14);
+}
+
+@media (min-width: 720px) {
+  .marquee {
+    transform: rotate(-1.1deg) scale(1.02);
+  }
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  gap: 2.5rem;
-  padding-right: 2.5rem;
+  gap: 2.6rem;
+  padding-right: 2.6rem;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  font-size: clamp(1.4rem, 2.5vw, 2.1rem);
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: #f5f0e7;
 }
 
 .marquee-track span {
   display: inline-flex;
   align-items: center;
-  gap: 2.5rem;
+  gap: 2.6rem;
   white-space: nowrap;
 }
 
 .marquee-track span:nth-child(even) {
   font-style: italic;
-  color: var(--muted);
+  color: #e8c474;
 }
 
 .marquee-track span::after {
   content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--vermilion);
+  width: 7px;
+  height: 7px;
+  background: #ff6242;
+  transform: rotate(45deg);
+  display: inline-block;
 }
 
 /* Tags / Chips */

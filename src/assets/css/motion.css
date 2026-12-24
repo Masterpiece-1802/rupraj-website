@@ -5,11 +5,72 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /*
-   * Safe reveal choreography:
-   * Elements are ALWAYS fully visible by default (no-JS, fast scroll, or accessibility trees).
-   * Only elements flagged by JS with `.will-reveal` (strictly below the fold)
-   * animate softly as they enter the viewport.
+   * Kinetic hero entrance (short CSS keyframes, always settles at opacity 1).
    */
+  .hero-copy > * {
+    animation: rupraj-hero-enter 640ms var(--ease-editorial) both;
+  }
+
+  .hero-copy > *:nth-child(2) { animation-delay: 60ms; }
+  .hero-copy > *:nth-child(3) { animation-delay: 130ms; }
+  .hero-copy > *:nth-child(4) { animation-delay: 190ms; }
+  .hero-copy > *:nth-child(5) { animation-delay: 250ms; }
+
+  @keyframes rupraj-hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Shimmering underline sweep beneath italic accent word */
+  .accent-italic::after {
+    animation: rupraj-underline-draw 780ms 220ms var(--ease-editorial) both;
+  }
+
+  @keyframes rupraj-underline-draw {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* Ambient atmospheric aurora drift */
+  .aurora-blob.b1 {
+    animation: rupraj-drift-a 16s ease-in-out infinite alternate;
+  }
+
+  .aurora-blob.b2 {
+    animation: rupraj-drift-b 20s ease-in-out infinite alternate;
+  }
+
+  .aurora-blob.b3 {
+    animation: rupraj-drift-a 24s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes rupraj-drift-a {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-4%, 6%, 0) scale(1.08); }
+  }
+
+  @keyframes rupraj-drift-b {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(5%, -5%, 0) scale(1.06); }
+  }
+
+  /* Floating studio chip drift */
+  .hero-float-chip.c-top {
+    animation: rupraj-float 5.2s ease-in-out infinite;
+  }
+
+  @keyframes rupraj-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  /* Safe progressive scroll reveals */
   .vermilion-rule[data-reveal] {
     transform: scaleX(0.28);
     transition: transform var(--dur-slow) var(--ease-editorial);
@@ -37,18 +98,18 @@
   /* Gentle live indicator pulse */
   .clock-dot,
   .eyebrow-pill .eyebrow-dot {
-    animation: rupraj-pulse 2.8s ease-in-out infinite;
+    animation: rupraj-pulse 2.6s ease-in-out infinite;
   }
 
   @keyframes rupraj-pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(0.86); }
+    50% { opacity: 0.55; transform: scale(0.84); }
   }
 
-  /* Subtle orbital drift */
+  /* Subtle orbital compass drift */
   .hero-orbit-ring {
     transform-origin: center;
-    animation: rupraj-orbit 48s linear infinite;
+    animation: rupraj-orbit 44s linear infinite;
   }
 
   @keyframes rupraj-orbit {
@@ -56,48 +117,47 @@
     to { transform: rotate(360deg); }
   }
 
-  /* Desktop hover tilt choreography */
+  /* Smooth 3D tilt choreography on desktop pointer devices */
   @media (min-width: 720px) {
     .hero-win-primary,
     .hero-win-secondary {
-      transition: transform var(--dur-med) var(--ease-editorial), box-shadow var(--dur-med) var(--ease-editorial);
+      transition: transform 280ms var(--ease-editorial), box-shadow var(--dur-med) var(--ease-editorial);
+      transform-style: preserve-3d;
     }
 
     .hero-win-primary:hover,
     .hero-win-primary:focus-within {
-      transform: rotate(0deg) translateY(-6px);
       z-index: 5;
       box-shadow: var(--card-shadow-hover);
     }
 
     .hero-win-secondary:hover,
     .hero-win-secondary:focus-within {
-      transform: rotate(0deg) translateY(-6px);
       z-index: 5;
       box-shadow: var(--card-shadow-hover);
     }
 
     .work-tilt {
-      transition: transform var(--dur-med) var(--ease-editorial), box-shadow var(--dur-med) var(--ease-editorial);
+      transition: transform 320ms var(--ease-editorial), box-shadow var(--dur-med) var(--ease-editorial);
     }
 
     .work-home-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       box-shadow: var(--card-shadow-hover);
     }
 
     .work-media .work-tilt:hover,
     .work-media .work-tilt:focus-within {
-      transform: rotate(-1.2deg) translateY(-4px);
+      transform: rotate(-1.1deg) translateY(-4px);
       box-shadow: var(--card-shadow-hover);
     }
   }
 
-  /* Slow editorial marquee */
+  /* Angled ribbon marquee */
   .marquee-inner {
     display: flex;
     width: max-content;
-    animation: rupraj-marquee 38s linear infinite;
+    animation: rupraj-marquee 34s linear infinite;
   }
 
   .marquee:hover .marquee-inner,
@@ -109,24 +169,37 @@
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
+
+  /* Testimonials marquee */
+  .testi-track {
+    animation: rupraj-marquee 42s linear infinite;
+  }
+
+  .testi-marquee:hover .testi-track,
+  .testi-marquee:focus-within .testi-track {
+    animation-play-state: paused;
+  }
 }
 
-/* Reduced motion: static clarity everywhere */
+/* Reduced motion: calm stillness everywhere */
 @media (prefers-reduced-motion: reduce) {
+  .hero-copy > *,
+  .accent-italic::after,
+  .aurora-blob,
+  .hero-float-chip,
   .vermilion-rule[data-reveal],
   [data-clip-reveal],
   [data-rise-reveal],
-  .will-reveal {
+  .will-reveal,
+  .marquee-inner,
+  .testi-track,
+  .clock-dot,
+  .eyebrow-pill .eyebrow-dot,
+  .hero-orbit-ring {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
     transition: none !important;
-  }
-
-  .marquee-inner,
-  .clock-dot,
-  .eyebrow-pill .eyebrow-dot,
-  .hero-orbit-ring {
     animation: none !important;
   }
 

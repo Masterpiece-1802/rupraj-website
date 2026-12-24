@@ -12,6 +12,11 @@
 } page-->
 
 <section class="hero paper-grid">
+  <div class="hero-aurora" aria-hidden="true">
+    <span class="aurora-blob b1"></span>
+    <span class="aurora-blob b2"></span>
+    <span class="aurora-blob b3"></span>
+  </div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow eyebrow-pill">
@@ -46,6 +51,7 @@
       </svg>
 
       <div class="hero-stage">
+        <span class="hero-float-chip c-top" aria-hidden="true">Mobile-first · Zero bloat</span>
         {{{heroWindows}}}
 
         <div class="hero-seal-plate">
@@ -60,25 +66,27 @@
   </div>
 </section>
 
-<div class="marquee" aria-label="Studio capabilities">
-  <div class="marquee-inner">
-    <div class="marquee-track">
-      <span data-i18n="marquee.1">Custom websites</span>
-      <span data-i18n="marquee.2">Foundation &amp; NGO sites</span>
-      <span data-i18n="marquee.3">Landing pages</span>
-      <span data-i18n="marquee.4">Portfolio sites</span>
-      <span data-i18n="marquee.5">Celebration websites</span>
-      <span data-i18n="marquee.6">Website refresh</span>
-      <span data-i18n="marquee.7">Hosting &amp; care</span>
-    </div>
-    <div class="marquee-track" aria-hidden="true">
-      <span>Custom websites</span>
-      <span>Foundation &amp; NGO sites</span>
-      <span>Landing pages</span>
-      <span>Portfolio sites</span>
-      <span>Celebration websites</span>
-      <span>Website refresh</span>
-      <span>Hosting &amp; care</span>
+<div class="marquee-wrap" aria-label="Studio capabilities">
+  <div class="marquee">
+    <div class="marquee-inner">
+      <div class="marquee-track">
+        <span data-i18n="marquee.1">Custom websites</span>
+        <span data-i18n="marquee.2">Foundation &amp; NGO sites</span>
+        <span data-i18n="marquee.3">Landing pages</span>
+        <span data-i18n="marquee.4">Portfolio sites</span>
+        <span data-i18n="marquee.5">Celebration websites</span>
+        <span data-i18n="marquee.6">Website refresh</span>
+        <span data-i18n="marquee.7">Hosting &amp; care</span>
+      </div>
+      <div class="marquee-track" aria-hidden="true">
+        <span>Custom websites</span>
+        <span>Foundation &amp; NGO sites</span>
+        <span>Landing pages</span>
+        <span>Portfolio sites</span>
+        <span>Celebration websites</span>
+        <span>Website refresh</span>
+        <span>Hosting &amp; care</span>
+      </div>
     </div>
   </div>
 </div>
@@ -140,7 +148,7 @@
       </div>
 
       <div class="bento-grid">
-        <article class="bento-tile span-7 is-obsidian" data-rise-reveal>
+        <article class="bento-tile span-7 is-obsidian" data-spotlight data-rise-reveal>
           <div class="bento-head">
             <span class="bento-num">01</span>
             <span class="bento-tag" data-i18n="bento.flagship">Flagship</span>
@@ -151,7 +159,7 @@
           </div>
         </article>
 
-        <article class="bento-tile span-5 is-tint" data-rise-reveal>
+        <article class="bento-tile span-5 is-tint" data-spotlight data-rise-reveal>
           <span class="corner-mark tl" aria-hidden="true"></span>
           <div class="bento-head">
             <span class="bento-num">02</span>
@@ -163,7 +171,7 @@
           </div>
         </article>
 
-        <article class="bento-tile span-5" data-rise-reveal>
+        <article class="bento-tile span-5" data-spotlight data-rise-reveal>
           <div class="bento-head">
             <span class="bento-num">03</span>
             <span class="bento-tag" data-i18n="bento.purpose">Purpose</span>
@@ -174,7 +182,7 @@
           </div>
         </article>
 
-        <article class="bento-tile span-7 is-tint" data-rise-reveal>
+        <article class="bento-tile span-7 is-tint" data-spotlight data-rise-reveal>
           <span class="corner-mark br" aria-hidden="true"></span>
           <div class="bento-head">
             <span class="bento-num">04</span>
@@ -186,7 +194,7 @@
           </div>
         </article>
 
-        <article class="bento-tile span-4" data-rise-reveal>
+        <article class="bento-tile span-4" data-spotlight data-rise-reveal>
           <div class="bento-head">
             <span class="bento-num">05</span>
           </div>
@@ -196,7 +204,7 @@
           </div>
         </article>
 
-        <article class="bento-tile span-4" data-rise-reveal>
+        <article class="bento-tile span-4" data-spotlight data-rise-reveal>
           <div class="bento-head">
             <span class="bento-num">06</span>
           </div>
@@ -206,7 +214,7 @@
           </div>
         </article>
 
-        <article class="bento-tile span-4" data-rise-reveal>
+        <article class="bento-tile span-4" data-spotlight data-rise-reveal>
           <div class="bento-head">
             <span class="bento-num">07</span>
           </div>
@@ -239,6 +247,9 @@
         </p>
       </div>
 
+      <div class="theatre-progress" aria-hidden="true">
+        <span class="theatre-progress-fill" data-theatre-progress></span>
+      </div>
       <div class="theatre-layout" data-process-theatre>
         <div class="theatre-tabs" role="tablist" aria-label="Studio process steps">
           <button type="button" class="theatre-tab" role="tab" id="tab-proc-1" aria-selected="true" aria-controls="panel-proc-1">
@@ -341,6 +352,8 @@
     </div>
   </div>
 </section>
+
+{{{testimonialsSection}}}
 
 <section class="section section-paper-deep">
   <div class="vermilion-rule" data-reveal aria-hidden="true"></div>
