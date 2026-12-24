@@ -210,13 +210,13 @@
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 220) {
             reveal(entry.target);
             obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0, rootMargin: '0px 0px 96px 0px' }
+      { threshold: 0, rootMargin: '0px 0px 220px 0px' }
     );
 
     belowFold.forEach((el) => observer.observe(el));
@@ -390,24 +390,24 @@
     draw();
   }
 
-  /* 9. Subtle 3D perspective tilt on Hero browser frames (no cursor spotlight) */
+  /* 9. Subtle 3D perspective tilt on Hero deck cards (no cursor spotlight) */
   function initHeroTilt() {
     if (prefersReducedMotion || !finePointer) return;
 
     document.querySelectorAll('[data-tilt-card]').forEach((card) => {
-      const baseAngle = card.classList.contains('hero-win-primary')
-        ? -1.8
-        : card.classList.contains('hero-win-secondary')
-        ? 2.2
+      const baseY = card.classList.contains('deck-left')
+        ? 8
+        : card.classList.contains('deck-right')
+        ? -8
         : 0;
 
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width - 0.5;
         const py = (e.clientY - rect.top) / rect.height - 0.5;
-        const rx = (-py * 7).toFixed(2);
-        const ry = (px * 8).toFixed(2);
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${(baseAngle * 0.2).toFixed(2)}deg) translateY(-4px)`;
+        const rx = (-py * 6).toFixed(2);
+        const ry = (px * 8 + baseY * 0.2).toFixed(2);
+        card.style.transform = `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
       });
 
       card.addEventListener('pointerleave', () => {

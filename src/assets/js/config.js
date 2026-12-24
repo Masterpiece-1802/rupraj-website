@@ -14,5 +14,5 @@ window.RUPRAJ_CONFIG = {
 
   CONTACT_EMAIL: 'ruprajtech@gmail.com',
   INSTAGRAM_URL: 'https://www.instagram.com/rupraj_tech/',
-  FACEBOOK_URL: 'https://www.facebook.com/search/top?q=Rupraj%20Tech',
+  FACEBOOK_URL: 'https://www.facebook.com/share/1CkDpcPvzg/',
 };

@@ -223,10 +223,22 @@ function renderBrowserPreview(project, extraClass = '') {
 
 function renderHeroWindows(projects) {
   const featured = projects.filter((p) => p.featured).slice(0, 2);
-  const parts = [];
-  if (featured[0]) parts.push(renderBrowserPreview(featured[0], 'hero-win-primary'));
-  if (featured[1]) parts.push(renderBrowserPreview(featured[1], 'hero-win-secondary'));
-  return parts.join('\n');
+  const leftCard = featured[0] ? renderBrowserPreview(featured[0], 'deck-side deck-left') : '';
+  const rightCard = featured[1] ? renderBrowserPreview(featured[1], 'deck-side deck-right') : '';
+  const monolith = `<div class="deck-monolith" data-tilt-card>
+  <span class="mono-corner tl" aria-hidden="true"></span>
+  <span class="mono-corner tr" aria-hidden="true"></span>
+  <span class="mono-corner bl" aria-hidden="true"></span>
+  <span class="mono-corner br" aria-hidden="true"></span>
+  <img src="/assets/img/logo1.webp" alt="Rupraj emblem" width="128" height="128" fetchpriority="high" decoding="async">
+  <p class="monolith-label" data-i18n="hero.sealSub">Custom Web Studio</p>
+  <div class="monolith-stats">
+    <div><span class="tabular-nums">${String(projects.length).padStart(2, '0')}</span><small data-i18n="hero.mono.proj">Projects</small></div>
+    <div><span>MSME</span><small data-i18n="hero.mono.reg">Registered</small></div>
+    <div><span>24/7</span><small data-i18n="hero.mono.global">Worldwide</small></div>
+  </div>
+</div>`;
+  return `${leftCard}\n${monolith}\n${rightCard}`;
 }
 
 function renderHomeWorkCards(projects) {
@@ -237,21 +249,25 @@ function renderHomeWorkCards(projects) {
       const isDev = p.status === 'dev';
       const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
       const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
-      return `<article class="card work-home-card work-tilt" data-rise-reveal>
+      const flip = idx % 2 === 1 ? ' is-flipped' : '';
+      return `<article class="showcase-spread${flip}" data-rise-reveal>
   <span class="corner-mark tl" aria-hidden="true"></span>
   <span class="corner-mark br" aria-hidden="true"></span>
-  ${renderBrowserPreview(p, 'work-home-preview')}
-  <div class="work-info">
+  <div class="spread-stage">
+    <span class="spread-num" aria-hidden="true">${num}</span>
+    ${renderBrowserPreview(p, 'work-tilt')}
+  </div>
+  <div class="spread-copy">
     <div class="work-meta-row">
       <span class="${badgeClass}" data-i18n="${badgeKey}">${escapeHtml(p.statusLabel)}</span>
-      <span class="work-order">${num} · ${escapeHtml(p.domain)}</span>
+      <span class="work-order">${num} · ${escapeHtml(p.category)}</span>
     </div>
     <h3>${escapeHtml(p.title)}</h3>
     <p class="muted"${p.summaryKey ? ` data-i18n="${escapeHtml(p.summaryKey)}"` : ''}>${escapeHtml(p.summary)}</p>
     <p class="work-role-line"><strong data-i18n="work.rolePrefix">What I did:</strong> <span${p.roleKey ? ` data-i18n="${escapeHtml(p.roleKey)}"` : ''}>${escapeHtml(p.role)}</span></p>
-    <div class="work-card-foot">
-      <a class="text-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"${p.ctaKey ? ` data-i18n="${escapeHtml(p.ctaKey)}"` : ''}>${escapeHtml(p.ctaLabel)}</a>
-      <a class="quiet-link" href="/work/#${escapeHtml(p.slug)}" data-i18n="work.detailsLink">Case notes</a>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"${p.ctaKey ? ` data-i18n="${escapeHtml(p.ctaKey)}"` : ''}>${escapeHtml(p.ctaLabel)}</a>
+      <a class="btn btn-secondary" href="/work/#${escapeHtml(p.slug)}" data-i18n="work.detailsLink">Case notes</a>
     </div>
   </div>
 </article>`;
@@ -417,7 +433,7 @@ function buildOrgGraph(projects) {
     logo: `${SITE_URL}/assets/img/logo1.jpg`,
     image: `${SITE_URL}/assets/img/og-default.png`,
     description:
-      'Independent web studio in Nashik building custom websites for foundations, celebrations, and businesses.',
+      'Independent web studio building custom websites for foundations, celebrations, and businesses.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '4th Floor, Sitaram Chambers, Opp. Shweta Gas Agency, Panchavati',
@@ -428,7 +444,7 @@ function buildOrgGraph(projects) {
     },
     hasMap:
       'https://www.google.com/maps/search/?api=1&query=Sitaram+Chambers+Opp.+Shweta+Gas+Agency+Panchavati+Nashik+422003+Maharashtra+India',
-    sameAs: ['https://www.instagram.com/rupraj_tech/'],
+    sameAs: ['https://www.instagram.com/rupraj_tech/', 'https://www.facebook.com/share/1CkDpcPvzg/'],
     areaServed: 'Worldwide',
     knowsAbout: [
       'Custom website design',

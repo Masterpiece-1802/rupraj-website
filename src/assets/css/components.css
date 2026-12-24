@@ -143,13 +143,16 @@
 }
 
 .section-dark .btn-secondary {
+  background: rgba(245, 240, 231, 0.06);
   color: var(--dark-fg);
   border-color: var(--rule-dark-strong);
+  box-shadow: none;
 }
 
 .section-dark .btn-secondary:hover {
-  border-color: var(--dark-fg);
-  background: var(--dark-elevated);
+  border-color: var(--gold-bright);
+  background: rgba(224, 185, 101, 0.14);
+  color: var(--dark-fg);
 }
 
 .btn-dark {
@@ -894,7 +897,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   align-items: center;
   gap: 0.5rem;
   min-height: var(--tap-min);
-  padding: 0.5rem 0.95rem;
+  padding: 0.5rem 1.15rem 0.5rem 0.9rem;
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-pill);
   background: var(--paper);
