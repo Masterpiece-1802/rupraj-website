@@ -22,16 +22,17 @@ Open `http://localhost:8000/`.
 - Marathi and Hindi UI translations live in `src/assets/js/i18n.js`.
 - Run `node build.mjs` after every change; `dist/` and `dist/sitemap.xml` are rebuilt from `src/`.
 
+## Adding a new project (takes 1 minute)
+All projects live in one single file: **`src/data/projects.json`**.
+1. Copy one entry in `src/data/projects.json` and fill in `slug`, `title`, `url`, `domain`, `status` (`"live"` or `"dev"`), `category`, `kicker`, `heroDesc`, `summary`, `fullDesc`, `role`, `scope`, `ctaLabel`, `visualTheme` (`"light"` or `"dark"`), `featured` (`true` to show on Home), and optional `screenshot` (e.g. `"/assets/img/work/my-site.webp"`).
+2. Run `node build.mjs`.
+3. Push to GitHub — Cloudflare Pages updates the Hero count, Home showcase, Work filter counts, Work case studies, and JSON-LD `ItemList` / `brand` array during the build.
+
 ## TODO: Drop in real product screenshots later
-Both featured browser windows currently use deliberate typographic compositions because `wishsite.in` is still in active development (and keeping its screenshot off the studio site avoids showing unfinished work or pricing). When ready to swap in live visuals:
-1. Capture clean 16:10 screenshots (recommended `960×600` WebP):
-   - `src/assets/img/work/prem-foundation.webp`
-   - `src/assets/img/work/wishsite.webp`
-2. Replace the `<div class="browser-typo">...</div>` block inside `.browser-body` on `src/pages/index.html` and `src/pages/work/index.html` with:
-   ```html
-   <img src="/assets/img/work/prem-foundation.webp" alt="Prem Foundation website homepage" width="960" height="600" loading="lazy" decoding="async">
-   ```
-3. Rebuild with `node build.mjs`.
+Both featured browser windows currently use deliberate typographic compositions because `wishsite.in` is still in active development. When ready to swap in live visuals:
+1. Capture clean 16:10 screenshots (recommended `960×600` WebP) into `src/assets/img/work/` (for example `prem-foundation.webp` or `wishsite.webp`).
+2. Set `"screenshot": "/assets/img/work/prem-foundation.webp"` on that entry inside `src/data/projects.json`.
+3. Rebuild with `node build.mjs` and push to GitHub.
 
 ## Configure forms (Google Sheets + Apps Script)
 Follow `apps-script/README.md` step by step, then paste your deployed Web App URL into `src/assets/js/config.js`:

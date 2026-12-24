@@ -31,7 +31,7 @@
   /* Soft rise reveal */
   [data-rise-reveal] {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(20px);
     transition:
       opacity 580ms var(--ease-editorial),
       transform 580ms var(--ease-editorial);
@@ -42,7 +42,29 @@
     transform: translateY(0);
   }
 
-  /* Subtle hero card tilt interaction on desktop */
+  /* Gentle live indicator pulse */
+  .clock-dot,
+  .eyebrow-pill .eyebrow-dot {
+    animation: rupraj-pulse 2.8s ease-in-out infinite;
+  }
+
+  @keyframes rupraj-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.86); }
+  }
+
+  /* Subtle orbital drift */
+  .hero-orbit-ring {
+    transform-origin: center;
+    animation: rupraj-orbit 48s linear infinite;
+  }
+
+  @keyframes rupraj-orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Desktop hover tilt choreography */
   @media (min-width: 720px) {
     .hero-win-primary,
     .hero-win-secondary {
@@ -51,25 +73,31 @@
 
     .hero-win-primary:hover,
     .hero-win-primary:focus-within {
-      transform: rotate(0deg) translateY(-4px);
+      transform: rotate(0deg) translateY(-6px);
       z-index: 5;
-      box-shadow: 0 24px 52px rgba(16, 16, 16, 0.14);
+      box-shadow: var(--card-shadow-hover);
     }
 
     .hero-win-secondary:hover,
     .hero-win-secondary:focus-within {
-      transform: rotate(0deg) translateY(-4px);
+      transform: rotate(0deg) translateY(-6px);
       z-index: 5;
-      box-shadow: 0 24px 52px rgba(16, 16, 16, 0.14);
+      box-shadow: var(--card-shadow-hover);
     }
 
     .work-tilt {
-      transition: transform var(--dur-med) var(--ease-editorial);
+      transition: transform var(--dur-med) var(--ease-editorial), box-shadow var(--dur-med) var(--ease-editorial);
     }
 
-    .work-tilt:hover,
-    .work-tilt:focus-within {
-      transform: rotate(-1.5deg);
+    .work-home-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .work-media .work-tilt:hover,
+    .work-media .work-tilt:focus-within {
+      transform: rotate(-1.4deg) translateY(-4px);
+      box-shadow: var(--card-shadow-hover);
     }
   }
 
@@ -86,16 +114,12 @@
   }
 
   @keyframes rupraj-marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 }
 
-/* Reduced motion: show everything immediately with zero movement */
+/* Reduced motion: static clarity everywhere */
 @media (prefers-reduced-motion: reduce) {
   .vermilion-rule[data-reveal],
   [data-clip-reveal],
@@ -106,13 +130,17 @@
     transition: none !important;
   }
 
-  .marquee-inner {
+  .marquee-inner,
+  .clock-dot,
+  .eyebrow-pill .eyebrow-dot,
+  .hero-orbit-ring {
     animation: none !important;
   }
 
   .hero-win-primary,
   .hero-win-secondary,
-  .work-tilt {
+  .work-tilt,
+  .work-home-card {
     transform: none !important;
     transition: none !important;
   }

@@ -19,6 +19,23 @@
     </nav>
 
     <div class="header-actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        data-theme-toggle
+        aria-label="Switch colour theme"
+        aria-pressed="false"
+        title="Switch light or dark theme"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+
       <div class="lang-switcher" data-lang-switcher>
         <button
           type="button"
@@ -29,7 +46,7 @@
           aria-label="Change language"
         >
           <span class="lang-globe" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"></circle>
               <path d="M3 12h18"></path>
               <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"></path>
@@ -71,6 +88,7 @@
       </button>
     </div>
   </div>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
@@ -99,12 +117,22 @@
       <a href="/contact/" class="mobile-nav-cta" {{{activeContact}}} data-i18n="nav.start">Start a project</a>
     </nav>
 
-    <div class="mobile-lang-row" aria-label="Language options">
-      <span class="mobile-lang-label" data-i18n="nav.language">Language</span>
-      <div class="mobile-lang-pills">
-        <button type="button" class="lang-pill" data-lang-btn="en" aria-pressed="true">English</button>
-        <button type="button" class="lang-pill" data-lang-btn="mr" aria-pressed="false">मराठी</button>
-        <button type="button" class="lang-pill" data-lang-btn="hi" aria-pressed="false">हिन्दी</button>
+    <div class="mobile-controls-row">
+      <div class="mobile-lang-row" aria-label="Theme">
+        <span class="mobile-lang-label" data-i18n="nav.theme">Appearance</span>
+        <div class="mobile-lang-pills">
+          <button type="button" class="lang-pill" data-theme-set="light" aria-pressed="true" data-i18n="theme.light">Light</button>
+          <button type="button" class="lang-pill" data-theme-set="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+        </div>
+      </div>
+
+      <div class="mobile-lang-row" aria-label="Language options">
+        <span class="mobile-lang-label" data-i18n="nav.language">Language</span>
+        <div class="mobile-lang-pills">
+          <button type="button" class="lang-pill" data-lang-btn="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-pill" data-lang-btn="mr" aria-pressed="false">मराठी</button>
+          <button type="button" class="lang-pill" data-lang-btn="hi" aria-pressed="false">हिन्दी</button>
+        </div>
       </div>
     </div>
 

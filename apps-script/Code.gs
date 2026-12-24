@@ -131,9 +131,9 @@ function buildHtmlResponse_(status, formType, heading, message) {
     '</div>' +
     '<script>' +
     'try {' +
-    '  if (window.parent && window.parent !== window) {' +
-    '    window.parent.postMessage({ type: "rupraj-form", status: "' + safeStatus + '", form: "' + safeForm + '" }, "*");' +
-    '  }' +
+    '  var msg = { type: "rupraj-form", status: "' + safeStatus + '", form: "' + safeForm + '" };' +
+    '  if (window.top && window.top !== window) { window.top.postMessage(msg, "*"); }' +
+    '  if (window.parent && window.parent !== window && window.parent !== window.top) { window.parent.postMessage(msg, "*"); }' +
     '} catch (err) {}' +
     '</script>' +
     '</body></html>';

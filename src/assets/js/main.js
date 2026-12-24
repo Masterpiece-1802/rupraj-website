@@ -1,4 +1,5 @@
 (() => {
+  const THEME_KEY = 'rupraj_theme';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -13,7 +14,81 @@
     document.body.appendChild(script);
   }
 
-  /* 2. Mobile drawer with focus trap, Escape close, body scroll lock */
+  /* 2. Light / Dark theme toggle (localStorage, zero cookies) */
+  function initTheme() {
+    const toggleBtn = document.querySelector('[data-theme-toggle]');
+    const mobileBtns = Array.from(document.querySelectorAll('[data-theme-set]'));
+
+    function currentTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+
+    function syncUI(theme) {
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+        toggleBtn.setAttribute(
+          'aria-label',
+          theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+        );
+      }
+      mobileBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-set') === theme));
+      });
+    }
+
+    function applyTheme(theme) {
+      const next = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      syncUI(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (_) {
+        /* Ignore storage restrictions */
+      }
+    }
+
+    syncUI(currentTheme());
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    mobileBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.getAttribute('data-theme-set'));
+      });
+    });
+  }
+
+  /* 3. Sticky header scroll-progress hairline */
+  function initScrollProgress() {
+    const bar = document.querySelector('[data-scroll-progress]');
+    if (!bar) return;
+
+    let ticking = false;
+    function update() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      ticking = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
+  /* 4. Mobile drawer with focus trap, Escape close, body scroll lock */
   function initMobileMenu() {
     const toggle = document.querySelector('[data-menu-toggle]');
     const drawer = document.getElementById('mobile-menu');
@@ -77,7 +152,7 @@
     });
   }
 
-  /* 3. Scroll reveals via IntersectionObserver */
+  /* 5. Scroll reveals via IntersectionObserver */
   function initReveals() {
     const targets = document.querySelectorAll('[data-reveal], [data-clip-reveal], [data-rise-reveal]');
     if (!targets.length) return;
@@ -96,13 +171,13 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
     );
 
     targets.forEach((el) => observer.observe(el));
   }
 
-  /* 4. Gentle magnetic primary button (fine pointer desktop only) */
+  /* 6. Gentle magnetic primary button (fine pointer desktop only) */
   function initMagnetic() {
     if (prefersReducedMotion || !finePointer) return;
     document.querySelectorAll('[data-magnetic]').forEach((btn) => {
@@ -118,7 +193,7 @@
     });
   }
 
-  /* 5. Live Nashik IST clock in footer */
+  /* 7. Live Nashik IST clock in footer */
   function initClock() {
     const el = document.querySelector('[data-nashik-clock]');
     if (!el || typeof Intl === 'undefined' || !Intl.DateTimeFormat) return;
@@ -138,6 +213,8 @@
   }
 
   function init() {
+    initTheme();
+    initScrollProgress();
     initMobileMenu();
     initReveals();
     initMagnetic();

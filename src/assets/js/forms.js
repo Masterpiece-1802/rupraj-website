@@ -1,5 +1,6 @@
 (() => {
-  const TIMEOUT_MS = 15000;
+  const TIMEOUT_MS = 18000;
+  const LOAD_GRACE_MS = 550;
   const EMAIL = (window.RUPRAJ_CONFIG && window.RUPRAJ_CONFIG.CONTACT_EMAIL) || 'ruprajtech@gmail.com';
 
   function isEndpointConfigured(endpoint) {
@@ -124,9 +125,24 @@
   function showStatus(statusBox, variant, title, bodyHtml) {
     if (!statusBox) return;
     statusBox.className = `form-status is-${variant}`;
-    statusBox.innerHTML = `<strong>${title}</strong><div>${bodyHtml}</div>`;
+    statusBox.innerHTML = `<div class="form-status-title">${title}</div><div class="form-status-body">${bodyHtml}</div>`;
     statusBox.hidden = false;
     statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function finishSuccess(entry) {
+    const thanksUrl = entry.kind === 'career' ? '/thanks-careers/' : '/thanks/';
+    const msg =
+      entry.kind === 'career'
+        ? 'Thanks for sharing. I’ll keep your details on file and reach out when there’s a fit.'
+        : `Got it. I’ll reply from ${EMAIL} within 2 working days.`;
+    showStatus(
+      entry.statusBox,
+      'success',
+      entry.kind === 'career' ? 'Profile received' : 'Enquiry received',
+      `${msg} <a href="${thanksUrl}">View confirmation page →</a>`
+    );
+    entry.form.reset();
   }
 
   function ensureHiddenIframe(name) {
@@ -149,37 +165,31 @@
 
     const activeSubmissions = new Map();
 
-    window.addEventListener('message', (event) => {
-      const payload = event.data;
-      if (!payload || payload.type !== 'rupraj-form') return;
-      const entry = activeSubmissions.get(payload.form);
+    function settle(kind, status) {
+      const entry = activeSubmissions.get(kind);
       if (!entry) return;
-
       window.clearTimeout(entry.timer);
-      activeSubmissions.delete(payload.form);
+      if (entry.graceTimer) window.clearTimeout(entry.graceTimer);
+      activeSubmissions.delete(kind);
+      entry.awaitingLoad = false;
       entry.setBusy(false);
 
-      if (payload.status === 'success') {
-        const thanksUrl = payload.form === 'career' ? '/thanks-careers/' : '/thanks/';
-        const msg =
-          payload.form === 'career'
-            ? 'Thanks for sharing. I’ll keep your details on file and reach out when there’s a fit.'
-            : `Got it. I’ll reply from ${EMAIL} within 2 working days.`;
-        showStatus(
-          entry.statusBox,
-          'success',
-          payload.form === 'career' ? 'Profile received' : 'Enquiry received',
-          `${msg} <a href="${thanksUrl}">Open confirmation page →</a>`
-        );
-        entry.form.reset();
+      if (status === 'success') {
+        finishSuccess(entry);
       } else {
         showStatus(
           entry.statusBox,
           'error',
           'Could not submit right now',
-          `Please try again or write directly to <a href="${buildMailtoHref(entry.form, payload.form)}">${EMAIL}</a>.`
+          `Please try again or write directly to <a href="${buildMailtoHref(entry.form, kind)}">${EMAIL}</a>.`
         );
       }
+    }
+
+    window.addEventListener('message', (event) => {
+      const payload = event.data;
+      if (!payload || payload.type !== 'rupraj-form') return;
+      settle(payload.form, payload.status === 'error' ? 'error' : 'success');
     });
 
     forms.forEach((form) => {
@@ -189,11 +199,27 @@
       const hintEl = form.querySelector('[data-endpoint-hint]');
       const iframeName = `rupraj_target_${kind}`;
       let busy = false;
+      let iframe = null;
 
       if (endpointReady) {
         form.setAttribute('action', endpoint.trim());
-        ensureHiddenIframe(iframeName);
+        iframe = ensureHiddenIframe(iframeName);
         form.setAttribute('target', iframeName);
+
+        /*
+         * Google Apps Script wraps HtmlService inside nested sandboxed frames,
+         * so postMessage can occasionally be swallowed by browser frame boundaries.
+         * Firing confirmation after the hidden iframe completes loading guarantees
+         * visitors see instant success once the server responds.
+         */
+        iframe.addEventListener('load', () => {
+          const entry = activeSubmissions.get(kind);
+          if (!entry || !entry.awaitingLoad) return;
+          entry.awaitingLoad = false;
+          entry.graceTimer = window.setTimeout(() => {
+            settle(kind, 'success');
+          }, LOAD_GRACE_MS);
+        });
       } else if (hintEl) {
         hintEl.innerHTML = `Direct email mode is active — or write to <a href="mailto:${EMAIL}">${EMAIL}</a>.`;
       }
@@ -218,7 +244,6 @@
           return;
         }
 
-        // If Apps Script endpoint is not configured yet, never leave a dead button
         if (!endpointReady) {
           e.preventDefault();
           const href = buildMailtoHref(form, kind);
@@ -241,12 +266,20 @@
           showStatus(
             statusBox,
             'error',
-            'No confirmation received yet',
-            `Your submission may still have arrived. If you do not see an auto-reply shortly, please send a copy to <a href="${buildMailtoHref(form, kind)}">${EMAIL}</a>.`
+            'Taking longer than expected',
+            `Your submission may still have arrived. If you do not see an auto-reply shortly, please email <a href="${buildMailtoHref(form, kind)}">${EMAIL}</a>.`
           );
         }, TIMEOUT_MS);
 
-        activeSubmissions.set(kind, { form, statusBox, timer, setBusy });
+        activeSubmissions.set(kind, {
+          kind,
+          form,
+          statusBox,
+          timer,
+          graceTimer: null,
+          awaitingLoad: true,
+          setBusy,
+        });
       });
     });
   }

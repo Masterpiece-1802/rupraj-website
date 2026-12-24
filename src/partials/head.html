@@ -5,7 +5,12 @@
 {{{robotsMeta}}}
 <link rel="canonical" href="{{canonical}}">
 <meta name="theme-color" content="#0E0E0F">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+
+<!-- Instant theme bootstrap (prevents flash, zero cookies) -->
+<script>
+(function(){try{var t=localStorage.getItem('rupraj_theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 
 <!-- Open Graph -->
 <meta property="og:site_name" content="Rupraj">

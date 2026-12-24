@@ -8,6 +8,7 @@ const __dirname = path.dirname(__filename);
 const SRC_DIR = path.join(__dirname, 'src');
 const PAGES_DIR = path.join(SRC_DIR, 'pages');
 const PARTIALS_DIR = path.join(SRC_DIR, 'partials');
+const DATA_DIR = path.join(SRC_DIR, 'data');
 const ASSETS_DIR = path.join(SRC_DIR, 'assets');
 const STATIC_DIR = path.join(SRC_DIR, 'static');
 const DIST_DIR = path.join(__dirname, 'dist');
@@ -61,6 +62,184 @@ function escapeHtml(str = '') {
     .replace(/"/g, '&quot;');
 }
 
+function loadProjects() {
+  const filePath = path.join(DATA_DIR, 'projects.json');
+  const raw = fs.readFileSync(filePath, 'utf8');
+  return JSON.parse(raw);
+}
+
+function renderBrowserPreview(project, extraClass = '') {
+  const isDev = project.status === 'dev';
+  const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
+  const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
+  const darkClass = project.visualTheme === 'dark' ? ' is-dark' : '';
+  const chipsHtml = Array.isArray(project.previewChips) && project.previewChips.length
+    ? `<div class="browser-chips" aria-hidden="true">${project.previewChips
+        .map((c) => `<span class="browser-chip">${escapeHtml(c)}</span>`)
+        .join('')}</div>`
+    : '';
+
+  const innerHtml = project.screenshot
+    ? `<img src="${escapeHtml(project.screenshot)}" alt="${escapeHtml(project.screenshotAlt || project.title)}" width="960" height="600" loading="lazy" decoding="async">`
+    : `<div class="browser-typo${darkClass}">
+        <div class="browser-typo-orb" aria-hidden="true"></div>
+        <div class="browser-typo-top">
+          <span class="browser-typo-kicker"${project.kickerKey ? ` data-i18n="${escapeHtml(project.kickerKey)}"` : ''}>${escapeHtml(project.kicker)}</span>
+          <span class="browser-typo-wire" aria-hidden="true"><i></i><i></i></span>
+        </div>
+        <div class="browser-typo-main">
+          <p class="browser-typo-title">${escapeHtml(project.title)}</p>
+          <p class="browser-typo-desc"${project.heroDescKey ? ` data-i18n="${escapeHtml(project.heroDescKey)}"` : ''}>${escapeHtml(project.heroDesc)}</p>
+          ${chipsHtml}
+        </div>
+        <div class="browser-typo-foot">
+          <span class="browser-typo-kicker">${escapeHtml(project.domain)}</span>
+          <span class="browser-arrow" aria-hidden="true">↗</span>
+        </div>
+      </div>`;
+
+  return `<article class="browser-frame ${extraClass}">
+  <div class="browser-chrome">
+    <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="browser-url">${escapeHtml(project.domain)}</span>
+    <span class="${badgeClass}" data-i18n="${badgeKey}">${escapeHtml(project.statusLabel)}</span>
+  </div>
+  <div class="browser-body">
+    ${innerHtml}
+  </div>
+</article>`;
+}
+
+function renderHeroWindows(projects) {
+  const featured = projects.filter((p) => p.featured).slice(0, 2);
+  const first = featured[0];
+  const second = featured[1];
+  return [
+    first ? renderBrowserPreview(first, 'hero-win-primary') : '',
+    second ? renderBrowserPreview(second, 'hero-win-secondary') : '',
+  ].join('\n');
+}
+
+function renderHomeWorkCards(projects) {
+  const featured = projects.filter((p) => p.featured);
+  return featured
+    .map((p, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const isDev = p.status === 'dev';
+      const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
+      const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
+      const btnClass = isDev ? 'text-link' : 'text-link';
+      return `<article class="card work-home-card work-tilt" data-rise-reveal>
+  <span class="corner-mark tl" aria-hidden="true"></span>
+  <span class="corner-mark br" aria-hidden="true"></span>
+  ${renderBrowserPreview(p, 'work-home-preview')}
+  <div class="work-info">
+    <div class="work-meta-row">
+      <span class="${badgeClass}" data-i18n="${badgeKey}">${escapeHtml(p.statusLabel)}</span>
+      <span class="work-order">${num} · ${escapeHtml(p.domain)}</span>
+    </div>
+    <h3>${escapeHtml(p.title)}</h3>
+    <p class="muted"${p.summaryKey ? ` data-i18n="${escapeHtml(p.summaryKey)}"` : ''}>${escapeHtml(p.summary)}</p>
+    <p class="work-role-line"><strong data-i18n="work.rolePrefix">What I did:</strong> <span${p.roleKey ? ` data-i18n="${escapeHtml(p.roleKey)}"` : ''}>${escapeHtml(p.role)}</span></p>
+    <div class="work-card-foot">
+      <a class="${btnClass}" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"${p.ctaKey ? ` data-i18n="${escapeHtml(p.ctaKey)}"` : ''}>${escapeHtml(p.ctaLabel)}</a>
+      <a class="quiet-link" href="/work/#${escapeHtml(p.slug)}" data-i18n="work.detailsLink">Case notes</a>
+    </div>
+  </div>
+</article>`;
+    })
+    .join('\n');
+}
+
+function renderWorkFilters(projects) {
+  const liveCount = projects.filter((p) => p.status === 'live').length;
+  const devCount = projects.filter((p) => p.status === 'dev').length;
+  return `<div class="work-filters" role="group" aria-label="Filter projects" data-work-filters>
+  <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">
+    <span data-i18n="filter.all">All</span>
+    <span class="filter-count">${projects.length}</span>
+  </button>
+  <button type="button" class="filter-pill" data-filter="live" aria-pressed="false">
+    <span data-i18n="badge.live">Live</span>
+    <span class="filter-count">${liveCount}</span>
+  </button>
+  <button type="button" class="filter-pill" data-filter="dev" aria-pressed="false">
+    <span data-i18n="badge.inDev">In development</span>
+    <span class="filter-count">${devCount}</span>
+  </button>
+</div>`;
+}
+
+function renderWorkCaseStudies(projects) {
+  return projects
+    .map((p, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const isDev = p.status === 'dev';
+      const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
+      const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
+      const flipped = idx % 2 === 1 ? ' is-flipped' : '';
+      const btnClass = isDev ? 'btn btn-secondary' : 'btn btn-primary';
+
+      const taglineHtml = p.tagline
+        ? `<p class="wish-tagline">“${escapeHtml(p.tagline)}”</p>`
+        : '';
+
+      const extraMetaHtml =
+        p.occasions || p.relationships
+          ? `<div class="wish-meta">
+              ${
+                p.occasions
+                  ? `<div>
+                      <p class="work-detail-label" data-i18n="work.wish.occasionsLabel">Occasions</p>
+                      <ul class="tag-list">${p.occasions.map((o) => `<li class="tag">${escapeHtml(o)}</li>`).join('')}</ul>
+                    </div>`
+                  : ''
+              }
+              ${
+                p.relationships
+                  ? `<div>
+                      <p class="work-detail-label" data-i18n="work.wish.relLabel">Relationships</p>
+                      <p class="muted" style="font-size: var(--text-sm);">${escapeHtml(p.relationships)}</p>
+                    </div>`
+                  : ''
+              }
+            </div>`
+          : '';
+
+      return `<article id="${escapeHtml(p.slug)}" class="work-card is-featured${flipped}" data-project-status="${escapeHtml(p.status)}" data-rise-reveal>
+  <span class="corner-mark tl" aria-hidden="true"></span>
+  <span class="corner-mark br" aria-hidden="true"></span>
+  <div class="work-media">
+    ${renderBrowserPreview(p, 'work-tilt')}
+  </div>
+  <div class="work-info">
+    <div class="work-meta-row">
+      <span class="${badgeClass}" data-i18n="${badgeKey}">${escapeHtml(p.statusLabel)}</span>
+      <span class="work-order">${num} · ${escapeHtml(p.category)}</span>
+    </div>
+    <h2>${escapeHtml(p.title)}</h2>
+    ${taglineHtml}
+    <p class="muted"${p.fullDescKey ? ` data-i18n="${escapeHtml(p.fullDescKey)}"` : ''}>${escapeHtml(p.fullDesc)}</p>
+    <div class="work-detail-grid">
+      <div>
+        <p class="work-detail-label" data-i18n="work.labelRole">Scope</p>
+        <p${p.scopeKey ? ` data-i18n="${escapeHtml(p.scopeKey)}"` : ''}>${escapeHtml(p.scope)}</p>
+      </div>
+      <div>
+        <p class="work-detail-label" data-i18n="work.labelAddress">Live URL</p>
+        <p class="tabular-nums">${escapeHtml(p.url)}</p>
+      </div>
+    </div>
+    ${extraMetaHtml}
+    <div class="btn-row">
+      <a class="${btnClass}" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"${p.ctaKey ? ` data-i18n="${escapeHtml(p.ctaKey)}"` : ''}>${escapeHtml(p.ctaLabel)}</a>
+    </div>
+  </div>
+</article>`;
+    })
+    .join('\n');
+}
+
 function parseFrontmatter(raw, relPath) {
   const match = raw.match(/^\s*<!--page\s*([\s\S]*?)\s*page-->\s*/);
   if (!match) {
@@ -107,7 +286,7 @@ function renderTemplate(tpl, data, partials) {
   return out;
 }
 
-function buildOrgGraph() {
+function buildOrgGraph(projects) {
   return {
     '@type': ['Organization', 'LocalBusiness'],
     '@id': `${SITE_URL}/#organization`,
@@ -136,18 +315,11 @@ function buildOrgGraph() {
       'Celebration websites',
       'Website care and hosting',
     ],
-    brand: [
-      {
-        '@type': 'Brand',
-        name: 'Prem Foundation',
-        url: 'https://premfoundation.co.in',
-      },
-      {
-        '@type': 'Brand',
-        name: 'Wishsite',
-        url: 'https://wishsite.in',
-      },
-    ],
+    brand: projects.map((p) => ({
+      '@type': 'Brand',
+      name: p.title,
+      url: p.url,
+    })),
   };
 }
 
@@ -176,8 +348,8 @@ function buildBreadcrumbNode(crumbs, canonical) {
   };
 }
 
-function buildJsonLd(meta, canonical) {
-  const graph = [buildOrgGraph(), buildWebSiteNode()];
+function buildJsonLd(meta, canonical, projects) {
+  const graph = [buildOrgGraph(projects), buildWebSiteNode()];
   if (meta.pageSchema) {
     const pageNode = { ...meta.pageSchema };
     if (!pageNode['@id']) pageNode['@id'] = `${canonical}#webpage`;
@@ -185,6 +357,18 @@ function buildJsonLd(meta, canonical) {
     if (!pageNode.isPartOf) pageNode.isPartOf = { '@id': `${SITE_URL}/#website` };
     if (!pageNode.inLanguage) pageNode.inLanguage = 'en-IN';
     graph.push(pageNode);
+  }
+  if (meta.includeWorkItemList) {
+    graph.push({
+      '@type': 'ItemList',
+      name: 'Rupraj projects',
+      itemListElement: projects.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: p.title,
+        url: p.url,
+      })),
+    });
   }
   if (Array.isArray(meta.extraSchemas)) {
     for (const s of meta.extraSchemas) {
@@ -217,11 +401,17 @@ function main() {
   rmDir(DIST_DIR);
   ensureDir(DIST_DIR);
 
+  const projects = loadProjects();
   const partials = loadPartials();
   const pageFiles = walkFiles(PAGES_DIR);
   const seenTitles = new Map();
   const seenDescriptions = new Map();
   const sitemapEntries = [];
+
+  const heroWindows = renderHeroWindows(projects);
+  const homeWorkCards = renderHomeWorkCards(projects);
+  const workFilters = renderWorkFilters(projects);
+  const workCaseStudies = renderWorkCaseStudies(projects);
 
   for (const { fullPath, relPath } of pageFiles) {
     const raw = fs.readFileSync(fullPath, 'utf8');
@@ -248,8 +438,7 @@ function main() {
       ? '<meta name="robots" content="noindex, follow">'
       : '<meta name="robots" content="index, follow">';
 
-    const jsonLdRaw = buildJsonLd(meta, canonical);
-    // Confirm valid JSON output
+    const jsonLdRaw = buildJsonLd(meta, canonical, projects);
     JSON.parse(jsonLdRaw);
 
     const data = {
@@ -263,6 +452,11 @@ function main() {
       extraScripts: extraScriptsHtml,
       content,
       year: String(CURRENT_YEAR),
+      projectCount: String(projects.length).padStart(2, '0'),
+      heroWindows,
+      homeWorkCards,
+      workFilters,
+      workCaseStudies,
       activeWork: activeKey === 'work' ? 'aria-current="page"' : '',
       activeServices: activeKey === 'services' ? 'aria-current="page"' : '',
       activeAbout: activeKey === 'about' ? 'aria-current="page"' : '',
@@ -273,7 +467,7 @@ function main() {
     };
 
     const shell = `<!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" data-theme="light">
 <head>
 {{> head}}
 </head>
@@ -288,7 +482,7 @@ function main() {
 </html>
 `;
 
-    // Render twice so partials injected in pass 1 also receive data tokens
+    // Two-pass render so partials and page data placeholders both resolve cleanly
     const withPartials = renderTemplate(shell, data, partials);
     const finalHtml = renderTemplate(withPartials, data, partials);
 
@@ -309,7 +503,7 @@ function main() {
   const sitemapXml = buildSitemap(sitemapEntries);
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
-  console.log(`Built ${pageFiles.length} pages and sitemap (${sitemapEntries.filter((e) => e.sitemap).length} URLs) into dist/`);
+  console.log(`Built ${pageFiles.length} pages, ${projects.length} projects, and sitemap (${sitemapEntries.filter((e) => e.sitemap).length} URLs) into dist/`);
 }
 
 main();

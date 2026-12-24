@@ -27,9 +27,10 @@ Read this file before editing anything in this repository.
 
 ## File conventions
 - Pages: `src/pages/**/index.html` with leading `<!--page { ... } page-->` JSON metadata block.
+- Projects manifest: `src/data/projects.json` (single source of truth for Hero windows, Home work grid, Work page filters & cards, and JSON-LD `ItemList` / `brand`).
 - Partials: `src/partials/{head,header,footer,scripts}.html`.
 - CSS: `src/assets/css/{tokens,base,layout,components,pages,motion}.css`.
-- JS: `src/assets/js/{config,i18n,main,forms,brief-builder,careers}.js`.
+- JS: `src/assets/js/{config,i18n,main,forms,brief-builder,careers,work}.js`.
 - Static root files: `src/static/{_headers,_redirects,robots.txt,site.webmanifest,favicon.svg}`.
 
 ## Form field names (must match `apps-script/Code.gs`)
