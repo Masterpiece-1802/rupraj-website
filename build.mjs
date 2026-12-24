@@ -12,7 +12,7 @@ const ASSETS_DIR = path.join(SRC_DIR, 'assets');
 const STATIC_DIR = path.join(SRC_DIR, 'static');
 const DIST_DIR = path.join(__dirname, 'dist');
 
-const SITE_URL = 'https://rupraj.in';
+const SITE_URL = 'https://rupraj.co.in';
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const CURRENT_YEAR = new Date().getFullYear();
 

@@ -1,4 +1,4 @@
-# Rupraj — Website (`https://rupraj.in`)
+# Rupraj — Website (`https://rupraj.co.in`)
 
 Static studio website built with plain HTML, modular CSS, vanilla JavaScript, and a zero-dependency Node build script (`build.mjs`). Designed for deployment on **Cloudflare Pages** with a free **Google Sheets + Apps Script** form backend.
 
@@ -50,6 +50,6 @@ To enable Cloudflare Web Analytics, paste your site token into `CF_ANALYTICS_TOK
    - **Build command:** `node build.mjs`
    - **Build output directory:** `dist`
    - **Environment variable:** `NODE_VERSION` = `20`
-4. Attach custom domain **`rupraj.in`**.
-5. Add a **Redirect Rule** redirecting `https://www.rupraj.in/*` → `https://rupraj.in/${1}` with status `301`.
-6. Submit `https://rupraj.in/sitemap.xml` in Google Search Console.
+4. Attach custom domain **`rupraj.co.in`**.
+5. Add a **Redirect Rule** redirecting `https://www.rupraj.co.in/*` → `https://rupraj.co.in/${1}` with status `301`.
+6. Submit `https://rupraj.co.in/sitemap.xml` in Google Search Console.

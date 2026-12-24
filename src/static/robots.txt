@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rupraj.in/sitemap.xml
+Sitemap: https://rupraj.co.in/sitemap.xml

@@ -127,7 +127,7 @@ function buildHtmlResponse_(status, formType, heading, message) {
     '<body><div class="box">' +
     '<h1>' + escapeHtml_(heading) + '</h1>' +
     '<p>' + escapeHtml_(message) + '</p>' +
-    '<a href="https://rupraj.in/">Return to rupraj.in</a>' +
+    '<a href="https://rupraj.co.in/">Return to rupraj.co.in</a>' +
     '</div>' +
     '<script>' +
     'try {' +
@@ -239,7 +239,7 @@ function doPost(e) {
           to: cEmail,
           replyTo: NOTIFY_EMAIL,
           subject: 'Thanks for sharing — Rupraj',
-          body: 'Thanks for sharing. I’ll keep your details on file and reach out when there’s a fit.\n\n— Rupraj\nhttps://rupraj.in',
+          body: 'Thanks for sharing. I’ll keep your details on file and reach out when there’s a fit.\n\n— Rupraj\nhttps://rupraj.co.in',
         });
       }
 
@@ -287,7 +287,7 @@ function doPost(e) {
         to: pEmail,
         replyTo: NOTIFY_EMAIL,
         subject: 'Received your note — Rupraj',
-        body: 'Thanks for writing. I’ve received your note and will reply from ruprajtech@gmail.com within 2 working days.\n\n— Rupraj\nhttps://rupraj.in',
+        body: 'Thanks for writing. I’ve received your note and will reply from ruprajtech@gmail.com within 2 working days.\n\n— Rupraj\nhttps://rupraj.co.in',
       });
     }
 

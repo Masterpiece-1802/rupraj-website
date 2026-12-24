@@ -37,7 +37,7 @@ Read this file before editing anything in this repository.
 - Careers (`form_type=career`): `name`, `email`, `phone`, `age`, `qualification`, `city`, `state`, `country`, `engagement`, `skills`, `portfolio`, `availability`, `message`, `consent`, `source_page`, `_gotcha`.
 
 ## Schema requirements
-- Trailing-slash canonicals (`https://rupraj.in/.../`).
+- Trailing-slash canonicals (`https://rupraj.co.in/.../`).
 - Valid JSON-LD in every page (`Organization` + `LocalBusiness` with exact Nashik `PostalAddress`, `email`, `hasMap`, `brand` array for Prem Foundation and Wishsite; no `telephone`, no geo coordinates, no fake ratings/reviews/awards).
 - `FAQPage` only for visible Q&As on `/faq/`. `Article` on each note essay. `BreadcrumbList` on inner pages. No `JobPosting` without a real specific open role.
 
