@@ -427,7 +427,7 @@ function injectPartials(shell, partials) {
 
 function buildOrgGraph(projects) {
   return {
-    '@type': ['Organization', 'LocalBusiness'],
+    '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: 'Rupraj',
     url: `${SITE_URL}/`,
@@ -444,8 +444,12 @@ function buildOrgGraph(projects) {
       postalCode: '422003',
       addressCountry: 'IN',
     },
-    hasMap:
-      'https://www.google.com/maps/search/?api=1&query=Sitaram+Chambers+Opp.+Shweta+Gas+Agency+Panchavati+Nashik+422003+Maharashtra+India',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'ruprajtech@gmail.com',
+      availableLanguage: ['English', 'Marathi', 'Hindi'],
+    },
     sameAs: ['https://www.instagram.com/rupraj_tech/', 'https://www.facebook.com/share/1CkDpcPvzg/'],
     areaServed: 'Worldwide',
     knowsAbout: [

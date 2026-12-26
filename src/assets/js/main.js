@@ -416,7 +416,30 @@
     });
   }
 
-  /* 10. Live Nashik IST clock in footer */
+  /* 10. Prevent redundant same-page reloads that abort View Transitions */
+  function initSamePageLinks() {
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      let targetUrl;
+      try {
+        targetUrl = new URL(link.href, window.location.href);
+      } catch (_) {
+        return;
+      }
+      if (
+        targetUrl.origin === window.location.origin &&
+        targetUrl.pathname === window.location.pathname &&
+        targetUrl.search === window.location.search &&
+        !targetUrl.hash
+      ) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    });
+  }
+
+  /* 11. Live Nashik IST clock in footer */
   function initClock() {
     const el = document.querySelector('[data-nashik-clock]');
     if (!el || typeof Intl === 'undefined' || !Intl.DateTimeFormat) return;
@@ -444,6 +467,7 @@
     initHeroCanvas();
     initHeroTilt();
     initProcessTheatre();
+    initSamePageLinks();
     initClock();
     loadAnalytics();
   }

@@ -39,7 +39,8 @@ Read this file before editing anything in this repository.
 
 ## Schema requirements
 - Trailing-slash canonicals (`https://rupraj.co.in/.../`).
-- Valid JSON-LD in every page (`Organization` + `LocalBusiness` with exact Nashik `PostalAddress`, `email`, `hasMap`, `brand` array for Prem Foundation and Wishsite; no `telephone`, no geo coordinates, no fake ratings/reviews/awards).
+- Valid JSON-LD in every page (`Organization` with exact Nashik `PostalAddress`, `email`, `contactPoint`, `sameAs`, `brand` array; no `LocalBusiness` review-snippet warnings, no `telephone`, no geo coordinates, no fake ratings/reviews/awards).
+- `OfferCatalog` on `/services/` lists `Service` nodes directly with `provider` (no empty `Offer` wrappers).
 - `FAQPage` only for visible Q&As on `/faq/`. `Article` on each note essay. `BreadcrumbList` on inner pages. No `JobPosting` without a real specific open role.
 
 ## Definition of done

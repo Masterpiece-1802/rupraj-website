@@ -228,8 +228,8 @@
     }
 
     // Before submit, fold custom amount + currency into budget_range select/hidden field cleanly
-    form.addEventListener('submit', () => {
-      if (!budgetSelect) return;
+    form.addEventListener('submit', (e) => {
+      if (e.defaultPrevented || !budgetSelect) return;
       let existingHidden = form.querySelector('input[data-budget-override]');
       if (budgetSelect.value === 'Custom') {
         const formatted = formatCustomBudget();
@@ -248,6 +248,31 @@
       } else if (existingHidden) {
         existingHidden.remove();
       }
+    });
+
+    function resetBuilderUI() {
+      state.service = '';
+      state.budget = '';
+      state.customBudget = '';
+      state.timeline = '';
+      state.features.clear();
+      if (customInput) customInput.value = '';
+      const existingHidden = form.querySelector('input[data-budget-override]');
+      if (existingHidden) existingHidden.remove();
+      if (builder) {
+        builder.querySelectorAll('.brief-chip').forEach((btn) => {
+          btn.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (budgetSelect) budgetSelect.value = 'Not sure yet';
+      renderCurrency('INR');
+      state.budget = '';
+      updateCustomVisibility();
+      updateCount();
+    }
+
+    form.addEventListener('reset', () => {
+      window.setTimeout(resetBuilderUI, 0);
     });
 
     if (builder) {
@@ -306,17 +331,11 @@
 
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
-        state.service = '';
-        state.budget = '';
-        state.customBudget = '';
-        state.timeline = '';
-        state.features.clear();
-        if (customInput) customInput.value = '';
-        builder.querySelectorAll('.brief-chip').forEach((btn) => {
-          btn.setAttribute('aria-pressed', 'false');
+        resetBuilderUI();
+        if (serviceSelect) serviceSelect.selectedIndex = 0;
+        featureBoxes.forEach((box) => {
+          box.checked = false;
         });
-        updateCustomVisibility();
-        updateCount();
         if (feedback) feedback.textContent = 'Selections cleared.';
       });
     }
