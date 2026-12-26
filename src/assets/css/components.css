@@ -455,6 +455,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   background: var(--vermilion);
 }
 
+.status-pill.is-live::before {
+  background: #1ea84f;
+  box-shadow: 0 0 0 3px rgba(30, 168, 79, 0.22);
+}
+
 .status-pill.is-dev {
   background: #0e0e0f;
   color: #f4efe6;
@@ -565,18 +570,33 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 }
 
 .browser-url {
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 600;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-elevated);
+  border: 1px solid var(--rule-light);
+}
+
+.browser-lock {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1ea84f;
+  flex-shrink: 0;
 }
 
 .browser-body {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: var(--paper-elevated);
+  background: #0e0e11;
   overflow: hidden;
 }
 
@@ -585,6 +605,38 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   height: 100%;
   object-fit: cover;
   object-position: top center;
+  transition: transform 540ms var(--ease-editorial);
+}
+
+.browser-frame-link:hover .browser-body img {
+  transform: scale(1.035);
+}
+
+.browser-open-corner {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 13, 0.84);
+  color: #f7f2e8;
+  border: 1px solid rgba(224, 185, 101, 0.52);
+  font-size: 0.95rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  transition: transform var(--dur-fast) var(--ease-editorial), background-color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.browser-frame-link:hover .browser-open-corner,
+.browser-frame-link:focus-visible .browser-open-corner {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  transform: translate(2px, -2px) scale(1.06);
 }
 
 /* Elevated typographic browser-window fallback */

@@ -97,7 +97,8 @@
 
   /* Gentle live indicator pulse */
   .clock-dot,
-  .eyebrow-pill .eyebrow-dot {
+  .eyebrow-pill .eyebrow-dot,
+  .status-pill.is-live::before {
     animation: rupraj-pulse 2.6s ease-in-out infinite;
   }
 
@@ -204,6 +205,7 @@
   .testi-track,
   .clock-dot,
   .eyebrow-pill .eyebrow-dot,
+  .status-pill.is-live::before,
   .hero-orbit-ring {
     opacity: 1 !important;
     transform: none !important;
@@ -215,7 +217,9 @@
   .hero-win-primary,
   .hero-win-secondary,
   .work-tilt,
-  .work-home-card {
+  .work-home-card,
+  .work-archive-card,
+  .browser-body img {
     transform: none !important;
     transition: none !important;
   }

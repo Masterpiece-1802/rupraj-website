@@ -10,20 +10,25 @@ Official website for **Rupraj**, an independent web studio building custom websi
   - Centered Hero cover with 3D perspective gold floor grid, golden constellation `<canvas>`, and clickable 3-column flagship showcase deck.
   - Horizontal-rail Process Theatre (`01 Listen` → `05 Care`) with animated progress bar and keyboard navigation.
   - Multi-currency **Brief Builder** (`INR ₹`, `USD $`, `EUR €`, `GBP £`, `AED`) with **Custom amount** input on `/contact/`.
-  - Filterable `/work/` archive (`All`, `Live`, `In development`) powered by `src/data/projects.json`.
+  - Filterable `/work/` archive (`All`, `Websites`, `Platforms & Apps`, `E-commerce`) powered by `src/data/projects.json` with real `960×600` WebP screenshots and clickable live cards.
   - Dual-row Testimonials marquee powered by `src/data/testimonials.json`.
   - Header `Home` link, sticky scroll-progress bar, focus-trapped mobile drawer, live India (IST) footer clock, and inline Instagram (`@rupraj_tech`) + Facebook (`Rupraj Tech`) links.
 - **SEO & performance:** Trailing-slash canonicals, unique titles/descriptions, Open Graph & Twitter cards, valid JSON-LD (`Organization`, `WebSite`, `CollectionPage`, `OfferCatalog`/`Service`, `Article`, `FAQPage`, `BreadcrumbList`), SHA-256 `?v=` cache-busting on all assets, `sitemap.xml`, `robots.txt`, `site.webmanifest`, `_headers`, `_redirects`, and custom `404.html`.
 
-## Current projects (`src/data/projects.json`)
-1. **Prem Foundation** — `https://premfoundation.co.in` (`live`)
-2. **Wishsite** — `https://wishsite.in` (`dev`)
-3. **Happitude** — `https://happitude.pages.dev` (`live`)
+## Current live projects (`src/data/projects.json`)
+All **6** launched websites and platforms now include real `960×600` WebP screenshots inside `src/assets/img/work/`:
+1. **Prem Foundation** — `https://premfoundation.co.in` (Foundation website · `live`)
+2. **Wishsite** — `https://wishsite.in` (Interactive celebration platform · `live`)
+3. **Rupraj Collection** — `https://ruprajcollection.pages.dev` (E-commerce storefront · `live`)
+4. **Happitude** — `https://happitude.pages.dev` (Student well-being platform · `live`)
+5. **VerseCraft** — `https://versecraft.pages.dev` (Literary atelier studio · `live`)
+6. **Developer Portfolio** — `https://mohitshirsath.pages.dev` (Personal engineering portfolio · `live`)
 
 ### Adding a new project
-1. Copy an entry in `src/data/projects.json` and fill in `slug`, `title`, `url`, `domain`, `status` (`"live"` or `"dev"`), `category`, `kicker`, `heroDesc`, `summary`, `fullDesc`, `role`, `scope`, `ctaLabel`, `visualTheme` (`"light"` or `"dark"`), `featured` (`true` to show on Home), and optional `screenshot` (e.g. `"/assets/img/work/my-site.webp"`).
-2. Add matching `mr` and `hi` keys in `src/assets/js/i18n.js` if you set `kickerKey` / `summaryKey` / etc.
-3. Run `node build.mjs` and push to GitHub — Hero count, Home showcase spreads, Work filter counts, clickable cards, and JSON-LD `brand` / `ItemList` all update on build.
+1. Save a `960×600` WebP screenshot in `src/assets/img/work/` (under ~60 KB).
+2. Add an entry in `src/data/projects.json` with `slug`, `title`, `url`, `domain`, `status` (`"live"` or `"dev"`), `group` (`"website"`, `"platform"`, or `"commerce"`), `category`, `kicker`, `heroDesc`, `summary`, `fullDesc`, `role`, `scope`, `highlights`, `ctaLabel`, `visualTheme`, `featured` (`true` for top hero/flagship spreads), and `screenshot`.
+3. Add matching `mr` and `hi` keys in `src/assets/js/i18n.js` if you set `kickerKey` / `summaryKey` / etc.
+4. Run `node build.mjs` and push to GitHub — Hero count, Home showcase, Work filter counts, clickable cards, and JSON-LD `brand` / `ItemList` all update automatically.
 
 ## Project structure
 ```text
@@ -90,7 +95,7 @@ Nine entries render inside a dual-row marquee on the homepage. Update quotes, na
 - **Structured data:** Uses clean `Organization` (with `address`, `contactPoint`, `sameAs`, and `brand`) instead of `LocalBusiness` to avoid false-positive Google Search Console `Missing field 'review'` / `Missing field 'aggregateRating'` warnings.
 
 ## Product screenshots (`src/assets/img/work/`)
-Preview windows currently use bespoke architectural and constellation vector compositions. To swap in live screenshots (`960×600` WebP, 16:10), place them inside `src/assets/img/work/` and set `"screenshot": "/assets/img/work/<name>.webp"` in `src/data/projects.json`, then rebuild.
+All 6 launched sites have optimised `960×600` (16:10) WebP screenshots under `src/assets/img/work/`, auto-versioned with SHA-256 `?v=` query hashes by `build.mjs`. Above-the-fold hero shots and the lead `/work/` shot load eagerly for strong LCP; below-the-fold screenshots load lazily.
 
 ## License
 Released under the [MIT License](LICENSE). Note that brand assets (`logo1.*`, studio name `Rupraj`), personal/client copy, and third-party project references remain owned by their respective owners.

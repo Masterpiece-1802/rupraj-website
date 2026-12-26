@@ -98,16 +98,23 @@
     });
   }
 
-  /* 3. Sticky header scroll-progress hairline */
+  /* 3. Sticky header scroll-progress hairline & elevation */
   function initScrollProgress() {
     const bar = document.querySelector('[data-scroll-progress]');
-    if (!bar) return;
+    const header = document.querySelector('[data-header]');
+    if (!bar && !header) return;
 
     let ticking = false;
     function update() {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      const y = window.scrollY;
+      if (bar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      if (header) {
+        header.classList.toggle('is-scrolled', y > 12);
+      }
       ticking = false;
     }
 
@@ -472,6 +479,15 @@
     window.setInterval(tick, 30000);
   }
 
+  /* 12. Back to top control */
+  function initBackToTop() {
+    document.querySelectorAll('[data-back-top]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      });
+    });
+  }
+
   function init() {
     initTheme();
     initScrollProgress();
@@ -483,6 +499,7 @@
     initProcessTheatre();
     initSamePageLinks();
     initClock();
+    initBackToTop();
     loadAnalytics();
   }
 

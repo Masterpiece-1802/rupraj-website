@@ -178,20 +178,16 @@ function renderArtworkSvg(project) {
   </svg>`;
 }
 
-function renderBrowserPreview(project, extraClass = '') {
+function renderBrowserPreview(project, extraClass = '', opts = {}) {
   const isDev = project.status === 'dev';
-  const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
+  const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill is-live';
   const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
   const darkClass = project.visualTheme === 'dark' ? ' is-dark' : '';
-  const chipsHtml =
-    Array.isArray(project.previewChips) && project.previewChips.length
-      ? `<div class="browser-chips" aria-hidden="true">${project.previewChips
-          .map((c) => `<span class="browser-chip">${escapeHtml(c)}</span>`)
-          .join('')}</div>`
-      : '';
+  const loadingAttr = opts.loading === 'eager' ? 'loading="eager"' : 'loading="lazy"';
+  const priorityAttr = opts.fetchpriority ? ` fetchpriority="${opts.fetchpriority}"` : '';
 
   const innerHtml = project.screenshot
-    ? `<img src="${escapeHtml(project.screenshot)}" alt="${escapeHtml(project.screenshotAlt || project.title)}" width="960" height="600" loading="lazy" decoding="async">`
+    ? `<img class="browser-shot" src="${escapeHtml(project.screenshot)}" alt="${escapeHtml(project.screenshotAlt || project.title)}" width="960" height="600" ${loadingAttr}${priorityAttr} decoding="async">`
     : `<div class="browser-typo${darkClass}">
         ${renderArtworkSvg(project)}
         <div class="browser-typo-top">
@@ -201,7 +197,6 @@ function renderBrowserPreview(project, extraClass = '') {
         <div class="browser-typo-main">
           <p class="browser-typo-title">${escapeHtml(project.title)}</p>
           <p class="browser-typo-desc"${project.heroDescKey ? ` data-i18n="${escapeHtml(project.heroDescKey)}"` : ''}>${escapeHtml(project.heroDesc)}</p>
-          ${chipsHtml}
         </div>
         <div class="browser-typo-foot">
           <span class="browser-typo-kicker">${escapeHtml(project.domain)}</span>
@@ -213,11 +208,12 @@ function renderBrowserPreview(project, extraClass = '') {
   <article class="browser-frame">
     <div class="browser-chrome">
       <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span class="browser-url">${escapeHtml(project.domain)}</span>
+      <span class="browser-url"><span class="browser-lock" aria-hidden="true"></span>${escapeHtml(project.domain)}</span>
       <span class="${badgeClass}" data-i18n="${badgeKey}">${escapeHtml(project.statusLabel)}</span>
     </div>
     <div class="browser-body">
       ${innerHtml}
+      <span class="browser-open-corner" aria-hidden="true">↗</span>
     </div>
   </article>
 </a>`;
@@ -225,8 +221,12 @@ function renderBrowserPreview(project, extraClass = '') {
 
 function renderHeroWindows(projects) {
   const featured = projects.filter((p) => p.featured).slice(0, 2);
-  const leftCard = featured[0] ? renderBrowserPreview(featured[0], 'deck-side deck-left') : '';
-  const rightCard = featured[1] ? renderBrowserPreview(featured[1], 'deck-side deck-right') : '';
+  const leftCard = featured[0]
+    ? renderBrowserPreview(featured[0], 'deck-side deck-left', { loading: 'eager', fetchpriority: 'high' })
+    : '';
+  const rightCard = featured[1]
+    ? renderBrowserPreview(featured[1], 'deck-side deck-right', { loading: 'eager' })
+    : '';
   const monolith = `<div class="deck-monolith" data-tilt-card>
   <span class="mono-corner tl" aria-hidden="true"></span>
   <span class="mono-corner tr" aria-hidden="true"></span>
@@ -245,13 +245,18 @@ function renderHeroWindows(projects) {
 
 function renderHomeWorkCards(projects) {
   const featured = projects.filter((p) => p.featured);
-  return featured
+  const archive = projects.filter((p) => !p.featured);
+
+  const spreadsHtml = featured
     .map((p, idx) => {
       const num = String(idx + 1).padStart(2, '0');
       const isDev = p.status === 'dev';
-      const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
+      const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill is-live';
       const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
       const flip = idx % 2 === 1 ? ' is-flipped' : '';
+      const chips = Array.isArray(p.highlights) && p.highlights.length
+        ? `<ul class="tag-list">${p.highlights.map((h) => `<li class="tag">${escapeHtml(h)}</li>`).join('')}</ul>`
+        : '';
       return `<article class="showcase-spread${flip}" data-rise-reveal>
   <span class="corner-mark tl" aria-hidden="true"></span>
   <span class="corner-mark br" aria-hidden="true"></span>
@@ -266,6 +271,7 @@ function renderHomeWorkCards(projects) {
     </div>
     <h3>${escapeHtml(p.title)}</h3>
     <p class="muted"${p.summaryKey ? ` data-i18n="${escapeHtml(p.summaryKey)}"` : ''}>${escapeHtml(p.summary)}</p>
+    ${chips}
     <p class="work-role-line"><strong data-i18n="work.rolePrefix">What I did:</strong> <span${p.roleKey ? ` data-i18n="${escapeHtml(p.roleKey)}"` : ''}>${escapeHtml(p.role)}</span></p>
     <div class="btn-row">
       <a class="btn btn-primary" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"${p.ctaKey ? ` data-i18n="${escapeHtml(p.ctaKey)}"` : ''}>${escapeHtml(p.ctaLabel)}</a>
@@ -275,25 +281,71 @@ function renderHomeWorkCards(projects) {
 </article>`;
     })
     .join('\n');
+
+  if (!archive.length) return spreadsHtml;
+
+  const archiveCards = archive
+    .map((p, i) => {
+      const num = String(featured.length + i + 1).padStart(2, '0');
+      const isDev = p.status === 'dev';
+      const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill is-live';
+      const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
+      return `<article class="card work-archive-card" data-rise-reveal>
+  ${renderBrowserPreview(p, 'work-home-preview')}
+  <div class="work-archive-body">
+    <div class="work-meta-row">
+      <span class="${badgeClass}" data-i18n="${badgeKey}">${escapeHtml(p.statusLabel)}</span>
+      <span class="work-order">${num} · ${escapeHtml(p.category)}</span>
+    </div>
+    <h3><a class="card-title-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)}</a></h3>
+    <p class="muted" style="font-size: var(--text-sm);"${p.summaryKey ? ` data-i18n="${escapeHtml(p.summaryKey)}"` : ''}>${escapeHtml(p.summary)}</p>
+  </div>
+  <div class="work-card-foot">
+    <a class="text-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"${p.ctaKey ? ` data-i18n="${escapeHtml(p.ctaKey)}"` : ''}>${escapeHtml(p.ctaLabel)}</a>
+    <a class="quiet-link" href="/work/#${escapeHtml(p.slug)}" data-i18n="work.detailsLink">Case notes</a>
+  </div>
+</article>`;
+    })
+    .join('\n');
+
+  return `${spreadsHtml}
+<div class="home-archive-wrap">
+  <div class="home-archive-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="home.work.moreLabel">More live builds</span></p>
+    <a class="text-link" href="/work/" data-i18n="home.work.viewFull">Open full catalogue →</a>
+  </div>
+  <div class="home-archive-grid">
+    ${archiveCards}
+  </div>
+</div>`;
 }
 
 function renderWorkFilters(projects) {
-  const liveCount = projects.filter((p) => p.status === 'live').length;
-  const devCount = projects.filter((p) => p.status === 'dev').length;
+  const counts = {
+    all: projects.length,
+    website: projects.filter((p) => p.group === 'website').length,
+    platform: projects.filter((p) => p.group === 'platform').length,
+    commerce: projects.filter((p) => p.group === 'commerce').length,
+  };
   return `<div class="work-filters" role="group" aria-label="Filter projects" data-work-filters>
   <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">
     <span data-i18n="filter.all">All</span>
-    <span class="filter-count">${projects.length}</span>
+    <span class="filter-count">${counts.all}</span>
   </button>
-  <button type="button" class="filter-pill" data-filter="live" aria-pressed="false">
-    <span data-i18n="badge.live">Live</span>
-    <span class="filter-count">${liveCount}</span>
+  <button type="button" class="filter-pill" data-filter="website" aria-pressed="false">
+    <span data-i18n="filter.websites">Websites</span>
+    <span class="filter-count">${counts.website}</span>
   </button>
-  <button type="button" class="filter-pill" data-filter="dev" aria-pressed="false">
-    <span data-i18n="badge.inDev">In development</span>
-    <span class="filter-count">${devCount}</span>
+  <button type="button" class="filter-pill" data-filter="platform" aria-pressed="false">
+    <span data-i18n="filter.platforms">Platforms &amp; Apps</span>
+    <span class="filter-count">${counts.platform}</span>
   </button>
-</div>`;
+  <button type="button" class="filter-pill" data-filter="commerce" aria-pressed="false">
+    <span data-i18n="filter.commerce">E-commerce</span>
+    <span class="filter-count">${counts.commerce}</span>
+  </button>
+</div>
+<p class="sr-only" aria-live="polite" data-filter-status></p>`;
 }
 
 function renderWorkCaseStudies(projects) {
@@ -301,14 +353,20 @@ function renderWorkCaseStudies(projects) {
     .map((p, idx) => {
       const num = String(idx + 1).padStart(2, '0');
       const isDev = p.status === 'dev';
-      const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill';
+      const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill is-live';
       const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
       const flipped = idx % 2 === 1 ? ' is-flipped' : '';
       const btnClass = isDev ? 'btn btn-secondary' : 'btn btn-primary';
+      const previewOpts = idx === 0 ? { loading: 'eager', fetchpriority: 'high' } : {};
 
       const taglineHtml = p.tagline
         ? `<p class="wish-tagline">“${escapeHtml(p.tagline)}”</p>`
         : '';
+
+      const highlightsHtml =
+        Array.isArray(p.highlights) && p.highlights.length
+          ? `<ul class="tag-list">${p.highlights.map((h) => `<li class="tag">${escapeHtml(h)}</li>`).join('')}</ul>`
+          : '';
 
       const extraMetaHtml =
         p.occasions || p.relationships
@@ -332,12 +390,12 @@ function renderWorkCaseStudies(projects) {
             </div>`
           : '';
 
-      return `<article id="${escapeHtml(p.slug)}" class="work-card is-featured${flipped}" data-project-status="${escapeHtml(p.status)}" data-rise-reveal>
+      return `<article id="${escapeHtml(p.slug)}" class="work-card is-featured${flipped}" data-project-group="${escapeHtml(p.group || 'website')}" data-rise-reveal>
   <span class="corner-mark tl" aria-hidden="true"></span>
   <span class="corner-mark br" aria-hidden="true"></span>
   <div class="work-media">
     <span class="work-big-index" aria-hidden="true">${num}</span>
-    ${renderBrowserPreview(p, 'work-tilt')}
+    ${renderBrowserPreview(p, 'work-tilt', previewOpts)}
   </div>
   <div class="work-info">
     <div class="work-meta-row">
@@ -347,6 +405,7 @@ function renderWorkCaseStudies(projects) {
     <h2>${escapeHtml(p.title)}</h2>
     ${taglineHtml}
     <p class="muted"${p.fullDescKey ? ` data-i18n="${escapeHtml(p.fullDescKey)}"` : ''}>${escapeHtml(p.fullDesc)}</p>
+    ${highlightsHtml}
     <div class="work-detail-grid">
       <div>
         <p class="work-detail-label" data-i18n="work.labelRole">Scope</p>
@@ -354,7 +413,7 @@ function renderWorkCaseStudies(projects) {
       </div>
       <div>
         <p class="work-detail-label" data-i18n="work.labelAddress">Live URL</p>
-        <p class="tabular-nums">${escapeHtml(p.url)}</p>
+        <p class="tabular-nums"><a class="text-link" style="min-height:auto;" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.domain)} ↗</a></p>
       </div>
     </div>
     ${extraMetaHtml}
@@ -523,12 +582,19 @@ function buildJsonLd(meta, canonical, projects, bodyWordCount = 0) {
   if (meta.includeWorkItemList) {
     graph.push({
       '@type': 'ItemList',
-      name: 'Rupraj projects',
+      name: 'Rupraj live websites and web apps',
+      numberOfItems: projects.length,
       itemListElement: projects.map((p, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        name: p.title,
-        url: p.url,
+        item: {
+          '@type': 'CreativeWork',
+          name: p.title,
+          url: p.url,
+          description: p.summary,
+          image: p.screenshot ? `${SITE_URL}${p.screenshot}` : `${SITE_URL}/assets/img/og-default.png`,
+          creator: { '@id': `${SITE_URL}/#organization` },
+        },
       })),
     });
   }
