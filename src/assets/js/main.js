@@ -56,11 +56,25 @@
       mobileBtns.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-set') === theme));
       });
+      const color = theme === 'dark' ? '#0B0B0D' : '#F4EFE6';
+      const metas = document.querySelectorAll('meta[name="theme-color"]');
+      metas.forEach((m) => {
+        if (!m.hasAttribute('data-manual-theme') && m.hasAttribute('media')) return;
+        m.setAttribute('content', color);
+      });
     }
 
     function applyTheme(theme) {
       const next = theme === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
+      let manual = document.querySelector('meta[name="theme-color"][data-manual-theme]');
+      if (!manual) {
+        manual = document.createElement('meta');
+        manual.setAttribute('name', 'theme-color');
+        manual.setAttribute('data-manual-theme', 'true');
+        document.head.appendChild(manual);
+      }
+      document.querySelectorAll('meta[name="theme-color"][media]').forEach((m) => m.remove());
       syncUI(next);
       try {
         localStorage.setItem(THEME_KEY, next);

@@ -432,7 +432,12 @@ function buildOrgGraph(projects) {
     name: 'Rupraj',
     url: `${SITE_URL}/`,
     email: 'ruprajtech@gmail.com',
-    logo: `${SITE_URL}/assets/img/logo1.jpg`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/assets/img/logo1.jpg`,
+      width: 640,
+      height: 640,
+    },
     image: `${SITE_URL}/assets/img/og-default.png`,
     description:
       'Independent web studio building custom websites for foundations, celebrations, and businesses.',
@@ -492,7 +497,17 @@ function buildBreadcrumbNode(crumbs, canonical) {
   };
 }
 
-function buildJsonLd(meta, canonical, projects) {
+function countWords(html = '') {
+  const plain = String(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return plain ? plain.split(' ').length : 0;
+}
+
+function buildJsonLd(meta, canonical, projects, bodyWordCount = 0) {
   const graph = [buildOrgGraph(projects), buildWebSiteNode()];
   if (meta.pageSchema) {
     const pageNode = { ...meta.pageSchema };
@@ -500,6 +515,9 @@ function buildJsonLd(meta, canonical, projects) {
     if (!pageNode.url) pageNode.url = canonical;
     if (!pageNode.isPartOf) pageNode.isPartOf = { '@id': `${SITE_URL}/#website` };
     if (!pageNode.inLanguage) pageNode.inLanguage = 'en-IN';
+    if (pageNode['@type'] === 'Article' && !pageNode.wordCount && bodyWordCount > 0) {
+      pageNode.wordCount = bodyWordCount;
+    }
     graph.push(pageNode);
   }
   if (meta.includeWorkItemList) {
@@ -611,9 +629,14 @@ function main() {
 
     const robotsMeta = meta.noindex
       ? '<meta name="robots" content="noindex, follow">'
-      : '<meta name="robots" content="index, follow">';
+      : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">';
 
-    const jsonLdRaw = buildJsonLd(meta, canonical, projects);
+    const ogHash = assetHashes.get('/assets/img/og-default.png');
+    const ogImage = ogHash
+      ? `${SITE_URL}/assets/img/og-default.png?v=${ogHash}`
+      : `${SITE_URL}/assets/img/og-default.png`;
+
+    const jsonLdRaw = buildJsonLd(meta, canonical, projects, countWords(content));
     JSON.parse(jsonLdRaw);
 
     const data = {
@@ -621,6 +644,7 @@ function main() {
       description: meta.description,
       canonical,
       ogType: meta.ogType || 'website',
+      ogImage,
       robotsMeta,
       jsonLd: jsonLdRaw,
       bodyClass: meta.bodyClass || '',

@@ -264,7 +264,10 @@
           btn.setAttribute('aria-pressed', 'false');
         });
       }
-      if (budgetSelect) budgetSelect.value = 'Not sure yet';
+      if (budgetSelect) {
+        budgetSelect.disabled = false;
+        budgetSelect.value = 'Not sure yet';
+      }
       renderCurrency('INR');
       state.budget = '';
       updateCustomVisibility();

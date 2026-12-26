@@ -2,9 +2,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
+<meta name="author" content="Rupraj">
 {{{robotsMeta}}}
 <link rel="canonical" href="{{canonical}}">
-<meta name="theme-color" content="#0B0B0D">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4EFE6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0D">
 <meta name="color-scheme" content="light dark">
 
 <!-- Instant theme bootstrap (prevents flash, zero cookies) -->
@@ -18,7 +20,7 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:url" content="{{canonical}}">
-<meta property="og:image" content="https://rupraj.co.in/assets/img/og-default.png">
+<meta property="og:image" content="{{ogImage}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rupraj — independent web studio">
@@ -28,11 +30,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{title}}">
 <meta name="twitter:description" content="{{description}}">
-<meta name="twitter:image" content="https://rupraj.co.in/assets/img/og-default.png">
+<meta name="twitter:image" content="{{ogImage}}">
 <meta name="twitter:image:alt" content="Rupraj — independent web studio">
 
 <!-- Icons & Manifest -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
