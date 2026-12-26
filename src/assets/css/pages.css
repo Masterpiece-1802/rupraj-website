@@ -807,19 +807,7 @@
   gap: var(--space-3);
 }
 
-/* Signature Vermilion Manifesto Band */
-.manifesto-band {
-  position: relative;
-  background: linear-gradient(135deg, #b92b13 0%, #9f220d 100%);
-  color: #faf7f1;
-  padding-block: clamp(4rem, 8.5vw, 7.5rem);
-  overflow: hidden;
-}
-
-html[data-theme="dark"] .manifesto-band {
-  background: linear-gradient(135deg, #a82510 0%, #7f1a09 100%);
-}
-
+/* Manifesto base ornament markers (styled in Royal Garnet-Velvet section below) */
 .manifesto-cross {
   position: absolute;
   width: 24px;
@@ -1356,13 +1344,6 @@ html[data-theme="dark"] .manifesto-band {
     var(--paper-deep);
 }
 
-.manifesto-band {
-  background:
-    radial-gradient(circle at 22% 30%, rgba(224, 184, 102, 0.24), transparent 46%),
-    radial-gradient(circle at 82% 72%, rgba(255, 130, 90, 0.22), transparent 48%),
-    linear-gradient(135deg, #b82912 0%, #8e1d0b 100%);
-}
-
 
 /* =====================================================================
    ROYAL FLAGSHIP COVER MAKEOVER — Hero Deck, Spreads, Velvet Manifesto,
@@ -1623,8 +1604,8 @@ html[data-theme="dark"] .hero-floor-grid {
 
 .studio-fact-val {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 3.3vw, 2.85rem);
-  line-height: 0.95;
+  font-size: clamp(1.78rem, 3.1vw, 2.75rem);
+  line-height: 1.02;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
