@@ -72,7 +72,7 @@ python3 -m http.server 8000 --directory dist
 ## Configuration (`src/assets/js/config.js`)
 - `GAS_ENDPOINT`: Deployed Google Apps Script Web App `/exec` URL (see `apps-script/README.md`).
 - `CF_ANALYTICS_TOKEN`: Cookieless Cloudflare Web Analytics beacon token for `rupraj.co.in` (active).
-- `GA_MEASUREMENT_ID`: Optional Google Analytics 4 ID (leave empty to keep zero GA scripts).
+- `GA_MEASUREMENT_ID`: Keep empty — Google Analytics is loaded directly in `src/partials/head.html` via `GTM-K882HVLD` (avoid double-counting).
 - `INSTAGRAM_URL`: `https://www.instagram.com/rupraj_tech/`
 - `FACEBOOK_URL`: `https://www.facebook.com/share/1CkDpcPvzg/`
 

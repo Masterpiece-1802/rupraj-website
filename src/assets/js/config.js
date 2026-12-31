@@ -7,8 +7,8 @@ window.RUPRAJ_CONFIG = {
   CF_ANALYTICS_TOKEN: '936dc9651e40452e8899c66d81afbbae',
 
   /*
-   * Optional Google Analytics 4 Measurement ID (example: 'G-XXXXXXXXXX').
-   * Leave empty to load zero Google Analytics scripts.
+   * Google Analytics is loaded directly in src/partials/head.html via GTM-K882HVLD.
+   * Leave this empty to avoid double-counting page views.
    */
   GA_MEASUREMENT_ID: '',
 
