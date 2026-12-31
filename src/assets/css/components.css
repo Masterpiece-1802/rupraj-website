@@ -1092,27 +1092,29 @@ html[data-theme="dark"] .seg-option input[type="radio"]:checked + .seg-body .seg
   background: var(--gold-bright);
 }
 
-/* Custom-crafted Skill & Feature Toggle Pills (zero native white checkboxes) */
+/* Custom-crafted Curved-Rectangle Skill & Feature Toggle Tiles (zero circles) */
 .choice-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.55rem;
 }
 
 .choice-chip {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.55rem;
-  min-height: var(--tap-min);
-  padding: 0.5rem 1.12rem 0.5rem 0.65rem;
+  justify-content: flex-start;
+  gap: 0.62rem;
+  min-height: 46px;
+  padding: 0.62rem 0.9rem;
   border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-pill);
+  border-radius: 10px;
   background: var(--paper);
   color: var(--ink-soft);
   font-size: var(--text-sm);
   font-weight: 500;
+  line-height: 1.25;
   cursor: pointer;
   user-select: none;
   transition:
@@ -1134,9 +1136,9 @@ html[data-theme="dark"] .seg-option input[type="radio"]:checked + .seg-body .seg
 
 .chip-mark {
   position: relative;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
   border: 1.5px solid var(--rule-strong);
   background: transparent;
   flex-shrink: 0;
@@ -1148,8 +1150,8 @@ html[data-theme="dark"] .seg-option input[type="radio"]:checked + .seg-body .seg
 .chip-mark::after {
   content: '';
   position: absolute;
-  left: 6px;
-  top: 3px;
+  left: 5px;
+  top: 1.5px;
   width: 5px;
   height: 9px;
   border-right: 2px solid #0a0a0d;
@@ -1160,6 +1162,7 @@ html[data-theme="dark"] .seg-option input[type="radio"]:checked + .seg-body .seg
 
 .choice-chip:hover {
   border-color: var(--gold-hairline);
+  background: var(--paper-elevated);
   color: var(--ink);
   transform: translateY(-1px);
 }
@@ -1170,20 +1173,29 @@ html[data-theme="dark"] .seg-option input[type="radio"]:checked + .seg-body .seg
 }
 
 .choice-chip:has(input:checked) {
-  background: var(--ink);
-  color: var(--paper);
+  background:
+    radial-gradient(circle at 100% 0%, var(--gold-soft), transparent 70%),
+    var(--paper-elevated);
+  color: var(--ink);
   border-color: var(--gold);
-  box-shadow: 0 8px 20px rgba(10, 10, 13, 0.16);
+  box-shadow: 0 0 0 1px var(--gold), 0 8px 20px rgba(169, 124, 40, 0.14);
 }
 
 html[data-theme="dark"] .choice-chip:has(input:checked) {
-  background: linear-gradient(135deg, rgba(224, 185, 101, 0.22) 0%, rgba(20, 20, 26, 0.96) 100%);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 185, 101, 0.2), transparent 70%),
+    #18181f;
   color: #f7f2e8;
   border-color: var(--gold-bright);
-  box-shadow: 0 0 0 1px rgba(224, 185, 101, 0.35), 0 8px 22px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 0 0 1px var(--gold-bright), 0 8px 24px rgba(0, 0, 0, 0.38);
 }
 
 .choice-chip:has(input:checked) .chip-mark {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+html[data-theme="dark"] .choice-chip:has(input:checked) .chip-mark {
   background: var(--gold-bright);
   border-color: var(--gold-bright);
 }
