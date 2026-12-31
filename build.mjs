@@ -60,6 +60,7 @@ function buildAssetHashes(dir, base = dir, map = new Map()) {
 
 function applyAssetVersions(html, assetHashes) {
   return html.replace(/(href|src)="(\/assets\/[^"?#]+)"/g, (full, attr, assetPath) => {
+    if (assetPath.startsWith('/assets/fonts/')) return full;
     const hash = assetHashes.get(assetPath);
     if (!hash) return full;
     return `${attr}="${assetPath}?v=${hash}"`;
@@ -181,7 +182,7 @@ function renderArtworkSvg(project) {
 function renderBrowserPreview(project, extraClass = '', opts = {}) {
   const isDev = project.status === 'dev';
   const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill is-live';
-  const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
+  const badgeKey = isDev ? 'badge.live' : 'badge.live';
   const darkClass = project.visualTheme === 'dark' ? ' is-dark' : '';
   const loadingAttr = opts.loading === 'eager' ? 'loading="eager"' : 'loading="lazy"';
   const priorityAttr = opts.fetchpriority ? ` fetchpriority="${opts.fetchpriority}"` : '';
@@ -252,7 +253,7 @@ function renderHomeWorkCards(projects) {
       const num = String(idx + 1).padStart(2, '0');
       const isDev = p.status === 'dev';
       const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill is-live';
-      const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
+      const badgeKey = 'badge.live';
       const flip = idx % 2 === 1 ? ' is-flipped' : '';
       const chips = Array.isArray(p.highlights) && p.highlights.length
         ? `<ul class="tag-list">${p.highlights.map((h) => `<li class="tag">${escapeHtml(h)}</li>`).join('')}</ul>`
@@ -289,7 +290,7 @@ function renderHomeWorkCards(projects) {
       const num = String(featured.length + i + 1).padStart(2, '0');
       const isDev = p.status === 'dev';
       const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill is-live';
-      const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
+      const badgeKey = 'badge.live';
       return `<article class="card work-archive-card" data-rise-reveal>
   ${renderBrowserPreview(p, 'work-home-preview')}
   <div class="work-archive-body">
@@ -354,7 +355,7 @@ function renderWorkCaseStudies(projects) {
       const num = String(idx + 1).padStart(2, '0');
       const isDev = p.status === 'dev';
       const badgeClass = isDev ? 'status-pill is-dev' : 'status-pill is-live';
-      const badgeKey = isDev ? 'badge.inDev' : 'badge.live';
+      const badgeKey = 'badge.live';
       const flipped = idx % 2 === 1 ? ' is-flipped' : '';
       const btnClass = isDev ? 'btn btn-secondary' : 'btn btn-primary';
       const previewOpts = idx === 0 ? { loading: 'eager', fetchpriority: 'high' } : {};

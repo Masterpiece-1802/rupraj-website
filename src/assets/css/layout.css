@@ -755,3 +755,80 @@ html[data-theme="dark"] .site-header.is-scrolled {
   color: var(--gold-bright);
   transform: translateY(-2px);
 }
+
+/* Auto-revealed D1 Visitor Counter Pill (hidden below 500 unique visits) */
+.footer-visitors[hidden] {
+  display: none;
+}
+
+.footer-visitors {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-hairline);
+  background: rgba(245, 240, 231, 0.05);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--dark-fg);
+  white-space: nowrap;
+}
+
+/* Floating Back-to-Top button & Scroll % chip */
+.floating-top-btn[hidden],
+.scroll-rail-pct[hidden] {
+  display: none;
+}
+
+.floating-top-btn {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-hairline);
+  background: rgba(12, 12, 16, 0.88);
+  color: #f7f2e8;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-fast) var(--ease-editorial), background-color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.floating-top-btn:hover {
+  background: var(--btn-primary-bg);
+  border-color: var(--gold-bright);
+  transform: translateY(-3px);
+}
+
+.scroll-rail-pct {
+  position: fixed;
+  right: max(0.85rem, env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 44;
+  padding: 0.24rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-hairline);
+  background: var(--paper-elevated);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .scroll-rail-pct:not([hidden]) {
+    display: inline-flex;
+  }
+}

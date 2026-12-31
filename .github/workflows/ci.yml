@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, Syntax & SEO Integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build production site
+        run: node build.mjs
+
+      - name: Check JS syntax
+        run: |
+          node --check build.mjs
+          for f in src/assets/js/*.js functions/api/*.js tests/*.mjs; do
+            node --check "$f"
+          done
+
+      - name: Verify HTML, SEO, schema, i18n, CSS & links
+        run: node tests/verify.mjs

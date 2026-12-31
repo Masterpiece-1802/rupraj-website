@@ -3,8 +3,8 @@ window.RUPRAJ_CONFIG = {
   /* Live Google Apps Script Web App URL */
   GAS_ENDPOINT: 'https://script.google.com/macros/s/AKfycbw-mdlSLySCsw8qxU3pISzR5APnTe1r1zw0GySjlx8VGArU61wzSWtKTjAIwt2JYTs_BQ/exec',
 
-  /* Optional cookieless Cloudflare Web Analytics beacon token */
-  CF_ANALYTICS_TOKEN: '',
+  /* Cookieless Cloudflare Web Analytics token for rupraj.co.in */
+  CF_ANALYTICS_TOKEN: '936dc9651e40452e8899c66d81afbbae',
 
   /*
    * Optional Google Analytics 4 Measurement ID (example: 'G-XXXXXXXXXX').

@@ -219,7 +219,10 @@
   .work-tilt,
   .work-home-card,
   .work-archive-card,
-  .browser-body img {
+  .browser-body img,
+  .floating-top-btn,
+  .seg-body,
+  .choice-chip {
     transform: none !important;
     transition: none !important;
   }

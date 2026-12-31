@@ -1,0 +1,40 @@
+# Rupraj
+
+> Independent web studio designing and building custom websites, interactive platforms, and storefronts end to end — based in India, working worldwide.
+
+## Key Facts
+- Studio Website: [Rupraj](https://rupraj.co.in/)
+- Contact Email: ruprajtech@gmail.com
+- Office: 4th Floor, Sitaram Chambers, Opp. Shweta Gas Agency, Panchavati, Nashik – 422003, Maharashtra, India
+- Registration: MSME Udyam Registered (Micro Enterprise, Services, NIC 62012 — `UDYAM-MH-23-0456834`, 13 Dec 2026); SEC Form F filed
+- Languages on site: English (`en-IN`), Marathi (`mr-IN`), Hindi (`hi-IN`)
+- Social: [Instagram (@rupraj_tech)](https://www.instagram.com/rupraj_tech/) · [Facebook (Rupraj Tech)](https://www.facebook.com/share/1CkDpcPvzg/)
+- Sitemap: [XML Sitemap](https://rupraj.co.in/sitemap.xml)
+
+## Live Products & Websites Built by Rupraj
+- [RoyalInvite](https://royalinvite.in) — Self-serve Indian digital wedding & event invitation builder with 64 themes, 20 interactive storylines, 24 opening reveals, 22 languages, private family links, and printable cards.
+- [Prem Foundation](https://premfoundation.co.in) — Multilingual community foundation website covering Premangan Old Age Home, rural education, healthcare camps, and women’s livelihood programmes.
+- [Wishsite](https://wishsite.in) — Occasion-first interactive celebration website platform with multi-chapter stories, soundtracks, and shareable links across occasions and relationships.
+- [Rupraj Collection](https://ruprajcollection.pages.dev) — Multilingual e-commerce storefront for handcrafted, washable, reusable woolen rangoli designs with catalogue filtering, cart flow, and order tracking.
+- [Happitude](https://happitude.pages.dev) — Bilingual student happiness and well-being platform featuring a self-assessment quiz, quick mood check-ins, breathing exercises, journaling, and support helplines.
+- [VerseCraft](https://versecraft.pages.dev) — Literary studio for writing, illustrating, framing, and sharing shayari, ghazals, nazms, and poetry across multiple languages with live Mehfil reading rooms.
+
+## Capabilities
+- Custom websites (multi-page editorial & business sites)
+- Landing pages (focused launches & campaigns)
+- Foundation & NGO websites
+- Portfolio websites
+- Celebration websites via Wishsite & wedding invitations via RoyalInvite
+- Website refreshes (speed, layout, accessibility, mobile readability)
+- Hosting & ongoing care (Cloudflare Pages, DNS, redirects, maintenance)
+
+## Key Pages
+- [Work Catalogue](https://rupraj.co.in/work/)
+- [Services](https://rupraj.co.in/services/)
+- [About Rupraj](https://rupraj.co.in/about/)
+- [Start a Project / Contact](https://rupraj.co.in/contact/)
+- [Careers & Talent Bench](https://rupraj.co.in/careers/)
+- [FAQ](https://rupraj.co.in/faq/)
+- [Notes (Essays)](https://rupraj.co.in/notes/)
+- [Privacy Notice](https://rupraj.co.in/privacy/)
+- [Terms](https://rupraj.co.in/terms/)

@@ -1,18 +1,25 @@
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 <meta name="author" content="Rupraj">
 {{{robotsMeta}}}
 <link rel="canonical" href="{{canonical}}">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4EFE6">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0D">
+<link rel="alternate" type="text/plain" title="LLMs Guide" href="https://rupraj.co.in/llms.txt">
+<link rel="ard" type="application/json" href="https://rupraj.co.in/.well-known/ard.json">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F2E8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0D">
 <meta name="color-scheme" content="light dark">
 
 <!-- Instant theme bootstrap (prevents flash, zero cookies) -->
 <script>
 (function(){try{var t=localStorage.getItem('rupraj_theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){ } })();
 </script>
+
+<!-- Preload self-hosted Latin fonts -->
+<link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-normal-400-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic-400-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/plus-jakarta-sans-normal-400-latin.woff2" type="font/woff2" crossorigin>
 
 <!-- Open Graph -->
 <meta property="og:site_name" content="Rupraj">
@@ -34,17 +41,20 @@
 <meta name="twitter:image:alt" content="Rupraj — independent web studio">
 
 <!-- Icons & Manifest -->
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 
-<!-- Royal editorial serif + crisp geometric sans -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Noscript CDN font fallback -->
+<noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</noscript>
 
 <!-- Styles -->
 <link rel="stylesheet" href="/assets/css/tokens.css">

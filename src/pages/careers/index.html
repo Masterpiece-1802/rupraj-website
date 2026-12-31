@@ -159,26 +159,53 @@
 
             <fieldset class="fieldset-clean field">
               <legend><span data-i18n="form.engagement">Engagement type</span> <span class="req-mark" aria-hidden="true">*</span></legend>
-              <div class="choice-grid">
-                <label class="choice-chip"><input type="radio" name="engagement" value="Internship" checked>Internship</label>
-                <label class="choice-chip"><input type="radio" name="engagement" value="Part-time">Part-time</label>
-                <label class="choice-chip"><input type="radio" name="engagement" value="Full-time">Full-time</label>
+              <div class="seg-grid">
+                <label class="seg-option">
+                  <input type="radio" name="engagement" value="Internship" checked>
+                  <span class="seg-body">
+                    <span class="seg-head">
+                      <span class="seg-title" data-i18n="role.intern">Internship</span>
+                      <span class="seg-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="seg-sub" data-i18n="role.intern.sub">Hands-on learning</span>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="engagement" value="Part-time">
+                  <span class="seg-body">
+                    <span class="seg-head">
+                      <span class="seg-title" data-i18n="role.part">Part-time</span>
+                      <span class="seg-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="seg-sub" data-i18n="role.part.sub">Flexible weekly</span>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="engagement" value="Full-time">
+                  <span class="seg-body">
+                    <span class="seg-head">
+                      <span class="seg-title" data-i18n="role.full">Full-time</span>
+                      <span class="seg-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="seg-sub" data-i18n="role.full.sub">Long-term studio</span>
+                  </span>
+                </label>
               </div>
             </fieldset>
 
             <fieldset class="fieldset-clean field">
               <legend data-i18n="form.skills">Skills</legend>
               <div class="choice-grid">
-                <label class="choice-chip"><input type="checkbox" name="skills" value="Web design">Web design</label>
-                <label class="choice-chip"><input type="checkbox" name="skills" value="Front-end development">Front-end development</label>
-                <label class="choice-chip"><input type="checkbox" name="skills" value="Back-end development">Back-end development</label>
-                <label class="choice-chip"><input type="checkbox" name="skills" value="Graphic design">Graphic design</label>
-                <label class="choice-chip"><input type="checkbox" name="skills" value="Content writing">Content writing</label>
-                <label class="choice-chip"><input type="checkbox" name="skills" value="Video editing">Video editing</label>
-                <label class="choice-chip"><input type="checkbox" name="skills" value="Social media">Social media</label>
-                <label class="choice-chip"><input type="checkbox" name="skills" value="Sales & client handling">Sales &amp; client handling</label>
-                <label class="choice-chip"><input type="checkbox" name="skills" value="Operations">Operations</label>
-                <label class="choice-chip"><input type="checkbox" name="skills" value="Other">Other</label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Web design"><span class="chip-mark" aria-hidden="true"></span><span class="chip-text">Web design</span></label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Front-end development"><span class="chip-mark" aria-hidden="true"></span><span class="chip-text">Front-end development</span></label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Back-end development"><span class="chip-mark" aria-hidden="true"></span><span class="chip-text">Back-end development</span></label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Graphic design"><span class="chip-mark" aria-hidden="true"></span><span class="chip-text">Graphic design</span></label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Content writing"><span class="chip-mark" aria-hidden="true"></span><span class="chip-text">Content writing</span></label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Video editing"><span class="chip-mark" aria-hidden="true"></span><span class="chip-text">Video editing</span></label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Social media"><span class="chip-mark" aria-hidden="true"></span><span class="chip-text">Social media</span></label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Sales & client handling"><span class="chip-mark" aria-hidden="true"></span><span class="chip-text">Sales &amp; client handling</span></label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Operations"><span class="chip-mark" aria-hidden="true"></span><span class="chip-text">Operations</span></label>
+                <label class="choice-chip"><input type="checkbox" name="skills" value="Other"><span class="chip-mark" aria-hidden="true"></span><span class="chip-text">Other</span></label>
               </div>
             </fieldset>
 

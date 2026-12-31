@@ -1,0 +1,25 @@
+{
+  "specVersion": "1.0",
+  "name": "Rupraj — Independent Web Studio",
+  "description": "Independent web studio building custom websites, interactive platforms, foundation sites, celebration websites, and online storefronts end to end.",
+  "url": "https://rupraj.co.in",
+  "contact": {
+    "email": "ruprajtech@gmail.com",
+    "url": "https://rupraj.co.in/contact/"
+  },
+  "entries": [
+    { "id": "llms-txt", "name": "Studio Summary", "type": "text/markdown", "url": "https://rupraj.co.in/llms.txt" },
+    { "id": "sitemap", "name": "XML Sitemap", "type": "application/xml", "url": "https://rupraj.co.in/sitemap.xml" },
+    { "id": "work", "name": "Live Work Catalogue", "type": "text/html", "url": "https://rupraj.co.in/work/" },
+    { "id": "services", "name": "Studio Services", "type": "text/html", "url": "https://rupraj.co.in/services/" },
+    { "id": "about", "name": "About & Registration", "type": "text/html", "url": "https://rupraj.co.in/about/" },
+    { "id": "faq", "name": "Frequently Asked Questions", "type": "text/html", "url": "https://rupraj.co.in/faq/" },
+    { "id": "notes", "name": "Studio Notes & Essays", "type": "text/html", "url": "https://rupraj.co.in/notes/" },
+    { "id": "contact", "name": "Start a Project", "type": "text/html", "url": "https://rupraj.co.in/contact/" }
+  ],
+  "policies": {
+    "privacy": "https://rupraj.co.in/privacy/",
+    "terms": "https://rupraj.co.in/terms/",
+    "security": "https://rupraj.co.in/.well-known/security.txt"
+  }
+}

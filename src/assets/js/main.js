@@ -98,22 +98,32 @@
     });
   }
 
-  /* 3. Sticky header scroll-progress hairline & elevation */
+  /* 3. Sticky header scroll-progress hairline, elevation, floating top & % rail */
   function initScrollProgress() {
     const bar = document.querySelector('[data-scroll-progress]');
     const header = document.querySelector('[data-header]');
-    if (!bar && !header) return;
+    const floatBtn = document.querySelector('[data-floating-top]');
+    const pctEl = document.querySelector('[data-scroll-pct]');
+    if (!bar && !header && !floatBtn && !pctEl) return;
 
     let ticking = false;
     function update() {
       const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       if (bar) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
         bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
       if (header) {
         header.classList.toggle('is-scrolled', y > 12);
+      }
+      if (floatBtn) {
+        floatBtn.hidden = y < 560;
+      }
+      if (pctEl) {
+        const showPct = max > 1200 && y > 220;
+        pctEl.hidden = !showPct;
+        if (showPct) pctEl.textContent = `${Math.round(ratio * 100)}%`;
       }
       ticking = false;
     }
@@ -479,13 +489,54 @@
     window.setInterval(tick, 30000);
   }
 
-  /* 12. Back to top control */
+  /* 12. Back to top controls (footer button + floating pill) */
   function initBackToTop() {
-    document.querySelectorAll('[data-back-top]').forEach((btn) => {
+    document.querySelectorAll('[data-back-top], [data-floating-top]').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       });
     });
+  }
+
+  /* 13. Privacy-first session-deduplicated D1 visitor counter (auto-hidden below 500) */
+  function initVisitorCounter() {
+    const pill = document.querySelector('[data-visitor-counter]');
+    const numEl = document.querySelector('[data-visitor-count]');
+    if (!pill || !numEl || typeof fetch !== 'function') return;
+
+    function render(data) {
+      if (!data || !data.visible || !(Number(data.count) >= Number(data.threshold || 500))) return;
+      numEl.textContent = Number(data.count).toLocaleString('en-IN');
+      pill.hidden = false;
+    }
+
+    const SESSION_KEY = 'rupraj_visit_counted';
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = sessionStorage.getItem(SESSION_KEY) === '1';
+    } catch (_) {
+      alreadyCounted = false;
+    }
+
+    if (alreadyCounted) {
+      fetch('/api/visitors', { headers: { Accept: 'application/json' } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then(render)
+        .catch(() => {});
+      return;
+    }
+
+    fetch('/api/visit', { method: 'POST', headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && data.ok) {
+          try {
+            sessionStorage.setItem(SESSION_KEY, '1');
+          } catch (_) {}
+        }
+        render(data);
+      })
+      .catch(() => {});
   }
 
   function init() {
@@ -500,6 +551,7 @@
     initSamePageLinks();
     initClock();
     initBackToTop();
+    initVisitorCounter();
     loadAnalytics();
   }
 
