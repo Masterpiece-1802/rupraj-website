@@ -895,8 +895,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   gap: 0.4rem;
 }
 
-.field label,
-.field legend {
+.field > label,
+.field > legend {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
@@ -1095,19 +1095,20 @@ html[data-theme="dark"] .seg-option input[type="radio"]:checked + .seg-body .seg
 /* Custom-crafted Curved-Rectangle Skill & Feature Toggle Tiles (zero circles) */
 .choice-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 0.6rem;
-  margin-top: 0.55rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.6rem;
 }
 
+.field .choice-chip,
 .choice-chip {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 0.62rem;
-  min-height: 46px;
-  padding: 0.62rem 0.9rem;
+  gap: 0.68rem;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
   border: 1px solid var(--rule-strong);
   border-radius: 10px;
   background: var(--paper);
@@ -1136,28 +1137,26 @@ html[data-theme="dark"] .seg-option input[type="radio"]:checked + .seg-body .seg
 
 .chip-mark {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 18px;
   height: 18px;
   border-radius: 5px;
   border: 1.5px solid var(--rule-strong);
-  background: transparent;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 12px 12px;
   flex-shrink: 0;
   transition:
     background-color var(--dur-fast) var(--ease-editorial),
     border-color var(--dur-fast) var(--ease-editorial);
 }
 
-.chip-mark::after {
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: 1.5px;
-  width: 5px;
-  height: 9px;
-  border-right: 2px solid #0a0a0d;
-  border-bottom: 2px solid #0a0a0d;
-  transform: rotate(45deg) scale(0);
-  transition: transform var(--dur-fast) var(--ease-editorial);
+.chip-text {
+  display: inline-block;
+  line-height: 1.2;
 }
 
 .choice-chip:hover {
@@ -1191,17 +1190,14 @@ html[data-theme="dark"] .choice-chip:has(input:checked) {
 }
 
 .choice-chip:has(input:checked) .chip-mark {
-  background: var(--gold);
+  background-color: var(--gold);
   border-color: var(--gold);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.2 8.4L6.6 11.8L12.8 4.6' stroke='%230a0a0d' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 html[data-theme="dark"] .choice-chip:has(input:checked) .chip-mark {
-  background: var(--gold-bright);
+  background-color: var(--gold-bright);
   border-color: var(--gold-bright);
-}
-
-.choice-chip:has(input:checked) .chip-mark::after {
-  transform: rotate(45deg) scale(1);
 }
 
 .consent-row {
@@ -1226,35 +1222,27 @@ html[data-theme="dark"] .choice-chip:has(input:checked) .chip-mark {
   position: relative;
   width: 22px;
   height: 22px;
-  margin: 2px 0 0;
+  margin: 1px 0 0;
   flex-shrink: 0;
   border-radius: 6px;
   border: 1.5px solid var(--rule-strong);
-  background: var(--paper-elevated);
+  background-color: var(--paper-elevated);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 14px 14px;
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
 }
 
-.consent-row input[type="checkbox"]::after {
-  content: '';
-  position: absolute;
-  left: 6.5px;
-  top: 2.5px;
-  width: 6px;
-  height: 11px;
-  border-right: 2.2px solid #0a0a0d;
-  border-bottom: 2.2px solid #0a0a0d;
-  transform: rotate(45deg) scale(0);
-  transition: transform var(--dur-fast) var(--ease-editorial);
-}
-
 .consent-row input[type="checkbox"]:checked {
-  background: var(--gold-bright);
-  border-color: var(--gold-bright);
+  background-color: var(--gold);
+  border-color: var(--gold);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.2 8.4L6.6 11.8L12.8 4.6' stroke='%230a0a0d' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-.consent-row input[type="checkbox"]:checked::after {
-  transform: rotate(45deg) scale(1);
+html[data-theme="dark"] .consent-row input[type="checkbox"]:checked {
+  background-color: var(--gold-bright);
+  border-color: var(--gold-bright);
 }
 
 .consent-row input[type="checkbox"]:focus-visible {
